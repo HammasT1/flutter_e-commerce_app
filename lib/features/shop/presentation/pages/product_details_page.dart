@@ -184,6 +184,42 @@ class _ProductDetailsPageState extends State<ProductDetailsPage>
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
+                          Row(
+                            children: [
+                              if (widget.product.brand.isNotEmpty)
+                                Text(
+                                  widget.product.brand.toUpperCase(),
+                                  style: const TextStyle(
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w700,
+                                    letterSpacing: 1.2,
+                                    color: Color(0xFF6C63FF),
+                                  ),
+                                ),
+                              const Spacer(),
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 10,
+                                  vertical: 4,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: const Color(
+                                    0xFF6C63FF,
+                                  ).withOpacity(0.1),
+                                  borderRadius: BorderRadius.circular(20),
+                                ),
+                                child: Text(
+                                  widget.product.category,
+                                  style: const TextStyle(
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w600,
+                                    color: Color(0xFF6C63FF),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 8),
                           Text(
                             widget.product.title,
                             maxLines: 3,
@@ -195,26 +231,68 @@ class _ProductDetailsPageState extends State<ProductDetailsPage>
                               height: 1.3,
                             ),
                           ),
+                          const SizedBox(height: 8),
+                          _buildRatingRow(),
                           const SizedBox(height: 16),
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 16,
-                              vertical: 8,
-                            ),
-                            decoration: BoxDecoration(
-                              gradient: const LinearGradient(
-                                colors: [Color(0xFF6C63FF), Color(0xFF5B54E8)],
+                          Wrap(
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            spacing: 12,
+                            runSpacing: 8,
+                            children: [
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 16,
+                                  vertical: 8,
+                                ),
+                                decoration: BoxDecoration(
+                                  gradient: const LinearGradient(
+                                    colors: [
+                                      Color(0xFF6C63FF),
+                                      Color(0xFF5B54E8),
+                                    ],
+                                  ),
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                                child: Text(
+                                  '\$${widget.product.price.toStringAsFixed(2)}',
+                                  style: const TextStyle(
+                                    fontSize: 24,
+                                    fontWeight: FontWeight.bold,
+                                    color: Colors.white,
+                                  ),
+                                ),
                               ),
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                            child: Text(
-                              '\$${widget.product.price.toStringAsFixed(2)}',
-                              style: const TextStyle(
-                                fontSize: 24,
-                                fontWeight: FontWeight.bold,
-                                color: Colors.white,
-                              ),
-                            ),
+                              if (widget.product.isOnSale) ...[
+                                Text(
+                                  '\$${widget.product.oldPrice!.toStringAsFixed(2)}',
+                                  style: TextStyle(
+                                    fontSize: 18,
+                                    color: Colors.grey[500],
+                                    decoration: TextDecoration.lineThrough,
+                                  ),
+                                ),
+                                Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 10,
+                                    vertical: 4,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: const Color(
+                                      0xFFFF6584,
+                                    ).withOpacity(0.12),
+                                    borderRadius: BorderRadius.circular(8),
+                                  ),
+                                  child: Text(
+                                    '${widget.product.discountPercent}% OFF',
+                                    style: const TextStyle(
+                                      fontSize: 13,
+                                      fontWeight: FontWeight.bold,
+                                      color: Color(0xFFFF6584),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ],
                           ),
                         ],
                       ),
@@ -269,15 +347,9 @@ class _ProductDetailsPageState extends State<ProductDetailsPage>
                           ),
                           const SizedBox(height: 16),
                           Text(
-                            'This is a premium quality ${widget.product.title.toLowerCase()} designed for modern lifestyle. '
-                            'Crafted with attention to detail and built to last, this product offers exceptional value '
-                            'and performance. Perfect for everyday use with a sleek and contemporary design that complements any style.\n\n'
-                            'Features:\n'
-                            '• High-quality materials\n'
-                            '• Modern design\n'
-                            '• Durable construction\n'
-                            '• Great value for money\n'
-                            '• Satisfaction guaranteed',
+                            widget.product.description.isNotEmpty
+                                ? widget.product.description
+                                : 'No description available.',
                             maxLines: 10,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
@@ -318,7 +390,11 @@ class _ProductDetailsPageState extends State<ProductDetailsPage>
                           _buildInfoRow(
                             Icons.check_circle_outline,
                             'Availability',
-                            'In Stock',
+                            !widget.product.inStock
+                                ? 'Out of stock'
+                                : widget.product.isLowStock
+                                ? 'Only ${widget.product.stock} left - order soon'
+                                : 'In stock (${widget.product.stock} available)',
                           ),
                           const Divider(height: 32),
                           _buildInfoRow(
@@ -434,6 +510,42 @@ class _ProductDetailsPageState extends State<ProductDetailsPage>
           ),
         ),
       ),
+    );
+  }
+
+  Widget _buildRatingRow() {
+    final rating = widget.product.rating;
+    return Row(
+      children: [
+        ...List.generate(5, (i) {
+          final IconData icon;
+          if (rating >= i + 1) {
+            icon = Icons.star_rounded;
+          } else if (rating >= i + 0.5) {
+            icon = Icons.star_half_rounded;
+          } else {
+            icon = Icons.star_outline_rounded;
+          }
+          return Icon(icon, size: 20, color: const Color(0xFFFFB800));
+        }),
+        const SizedBox(width: 8),
+        Text(
+          rating.toStringAsFixed(1),
+          style: const TextStyle(
+            fontSize: 15,
+            fontWeight: FontWeight.bold,
+            color: Color(0xFF2D3142),
+          ),
+        ),
+        const SizedBox(width: 6),
+        Flexible(
+          child: Text(
+            '(${widget.product.reviewCount} reviews)',
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(fontSize: 14, color: Colors.grey[600]),
+          ),
+        ),
+      ],
     );
   }
 

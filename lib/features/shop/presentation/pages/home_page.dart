@@ -926,6 +926,30 @@ class _ProductCardState extends State<_ProductCard>
                               ),
                             ),
                           ),
+                          // Discount badge
+                          if (widget.product.isOnSale)
+                            Positioned(
+                              top: 12,
+                              left: 12,
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 8,
+                                  vertical: 4,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: const Color(0xFFFF6584),
+                                  borderRadius: BorderRadius.circular(8),
+                                ),
+                                child: Text(
+                                  '-${widget.product.discountPercent}%',
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ),
+                            ),
                           // Favorite button
                           Positioned(
                             top: 12,
@@ -983,7 +1007,7 @@ class _ProductCardState extends State<_ProductCard>
                             Flexible(
                               child: Text(
                                 widget.product.title,
-                                maxLines: 2,
+                                maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: const TextStyle(
                                   fontWeight: FontWeight.w600,
@@ -993,7 +1017,38 @@ class _ProductCardState extends State<_ProductCard>
                                 ),
                               ),
                             ),
-                            const SizedBox(height: 8),
+                            const SizedBox(height: 4),
+                            Row(
+                              children: [
+                                const Icon(
+                                  Icons.star_rounded,
+                                  size: 14,
+                                  color: Color(0xFFFFB800),
+                                ),
+                                const SizedBox(width: 2),
+                                Text(
+                                  widget.product.rating.toStringAsFixed(1),
+                                  style: const TextStyle(
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w600,
+                                    color: Color(0xFF2D3142),
+                                  ),
+                                ),
+                                const SizedBox(width: 4),
+                                Flexible(
+                                  child: Text(
+                                    '(${widget.product.reviewCount})',
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(
+                                      fontSize: 11,
+                                      color: Colors.grey[600],
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 6),
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               crossAxisAlignment: CrossAxisAlignment.center,
@@ -1005,11 +1060,16 @@ class _ProductCardState extends State<_ProductCard>
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
                                       Text(
-                                        'Price',
+                                        widget.product.isOnSale
+                                            ? '\$${widget.product.oldPrice!.toStringAsFixed(2)}'
+                                            : 'Price',
                                         style: TextStyle(
                                           fontSize: 10,
                                           color: Colors.grey[600],
                                           fontWeight: FontWeight.w500,
+                                          decoration: widget.product.isOnSale
+                                              ? TextDecoration.lineThrough
+                                              : null,
                                         ),
                                       ),
                                       const SizedBox(height: 2),
