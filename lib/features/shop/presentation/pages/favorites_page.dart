@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_ecommerce_app/main.dart';
+import '../widgets/product_navigation.dart';
 
 class FavoritesPage extends StatelessWidget {
   const FavoritesPage({super.key});
@@ -254,7 +255,8 @@ class _FavoriteProductCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(24),
         child: InkWell(
           borderRadius: BorderRadius.circular(24),
-          onTap: () {},
+          onTap: () =>
+              openProductDetails(context, product, source: 'favorites'),
           child: LayoutBuilder(
             builder: (context, constraints) {
               return Column(
@@ -285,26 +287,29 @@ class _FavoriteProductCard extends StatelessWidget {
                               topLeft: Radius.circular(24),
                               topRight: Radius.circular(24),
                             ),
-                            child: Image.asset(
-                              product.image,
-                              fit: BoxFit.contain,
-                              errorBuilder: (context, error, stackTrace) =>
-                                  Center(
-                                    child: Container(
-                                      padding: const EdgeInsets.all(20),
-                                      decoration: BoxDecoration(
-                                        color: const Color(
-                                          0xFFFF6584,
-                                        ).withOpacity(0.1),
-                                        shape: BoxShape.circle,
-                                      ),
-                                      child: const Icon(
-                                        Icons.favorite,
-                                        size: 40,
-                                        color: Color(0xFFFF6584),
+                            child: Hero(
+                              tag: productHeroTag('favorites', product),
+                              child: Image.asset(
+                                product.image,
+                                fit: BoxFit.contain,
+                                errorBuilder: (context, error, stackTrace) =>
+                                    Center(
+                                      child: Container(
+                                        padding: const EdgeInsets.all(20),
+                                        decoration: BoxDecoration(
+                                          color: const Color(
+                                            0xFFFF6584,
+                                          ).withOpacity(0.1),
+                                          shape: BoxShape.circle,
+                                        ),
+                                        child: const Icon(
+                                          Icons.favorite,
+                                          size: 40,
+                                          color: Color(0xFFFF6584),
+                                        ),
                                       ),
                                     ),
-                                  ),
+                              ),
                             ),
                           ),
                         ),

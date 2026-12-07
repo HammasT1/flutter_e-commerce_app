@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_ecommerce_app/main.dart';
 import 'checkout_page.dart';
+import '../widgets/product_navigation.dart';
 
 class CartPage extends StatelessWidget {
   const CartPage({super.key});
@@ -213,7 +214,8 @@ class _CartItemCard extends StatelessWidget {
         color: Colors.transparent,
         child: InkWell(
           borderRadius: BorderRadius.circular(20),
-          onTap: () {},
+          onTap: () =>
+              openProductDetails(context, cartItem.product, source: 'cart'),
           child: Padding(
             padding: const EdgeInsets.all(16),
             child: Row(
@@ -230,14 +232,17 @@ class _CartItemCard extends StatelessWidget {
                   ),
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(16),
-                    child: Image.asset(
-                      cartItem.product.image,
-                      fit: BoxFit.contain,
-                      errorBuilder: (context, error, stackTrace) => Center(
-                        child: Icon(
-                          Icons.shopping_bag_outlined,
-                          size: 40,
-                          color: Colors.grey[400],
+                    child: Hero(
+                      tag: productHeroTag('cart', cartItem.product),
+                      child: Image.asset(
+                        cartItem.product.image,
+                        fit: BoxFit.contain,
+                        errorBuilder: (context, error, stackTrace) => Center(
+                          child: Icon(
+                            Icons.shopping_bag_outlined,
+                            size: 40,
+                            color: Colors.grey[400],
+                          ),
                         ),
                       ),
                     ),

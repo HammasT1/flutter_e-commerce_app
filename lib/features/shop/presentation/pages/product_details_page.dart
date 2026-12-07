@@ -6,7 +6,11 @@ import 'package:flutter_ecommerce_app/main.dart';
 class ProductDetailsPage extends StatefulWidget {
   final Product product;
 
-  const ProductDetailsPage({super.key, required this.product});
+  /// Hero tag of the image on the card that opened this page.
+  /// Defaults to a tag no card uses, so there is no animation.
+  final String? heroTag;
+
+  const ProductDetailsPage({super.key, required this.product, this.heroTag});
 
   @override
   State<ProductDetailsPage> createState() => _ProductDetailsPageState();
@@ -76,7 +80,9 @@ class _ProductDetailsPageState extends State<ProductDetailsPage>
                   Padding(
                     padding: const EdgeInsets.all(40),
                     child: Hero(
-                      tag: 'product_${widget.product.id}',
+                      tag:
+                          widget.heroTag ??
+                          'details-product-${widget.product.id}',
                       child: Image.asset(
                         widget.product.image,
                         fit: BoxFit.contain,

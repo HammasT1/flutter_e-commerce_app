@@ -4,6 +4,7 @@ import 'package:flutter_ecommerce_app/main.dart';
 import 'package:flutter_ecommerce_app/features/shop/domain/entities/product.dart';
 import 'cart_page.dart';
 import 'favorites_page.dart';
+import '../widgets/product_navigation.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -789,9 +790,8 @@ class _ProductCardState extends State<_ProductCard>
           borderRadius: BorderRadius.circular(24),
           child: InkWell(
             borderRadius: BorderRadius.circular(24),
-            onTap: () {
-              // Product details navigation
-            },
+            onTap: () =>
+                openProductDetails(context, widget.product, source: 'home'),
             child: LayoutBuilder(
               builder: (context, constraints) {
                 return Column(
@@ -823,26 +823,29 @@ class _ProductCardState extends State<_ProductCard>
                                 topLeft: Radius.circular(24),
                                 topRight: Radius.circular(24),
                               ),
-                              child: Image.asset(
-                                widget.product.image,
-                                fit: BoxFit.contain,
-                                errorBuilder: (context, error, stackTrace) =>
-                                    Center(
-                                      child: Container(
-                                        padding: const EdgeInsets.all(20),
-                                        decoration: BoxDecoration(
-                                          color: const Color(
-                                            0xFF6C63FF,
-                                          ).withOpacity(0.1),
-                                          shape: BoxShape.circle,
-                                        ),
-                                        child: const Icon(
-                                          Icons.shopping_bag_outlined,
-                                          size: 40,
-                                          color: Color(0xFF6C63FF),
+                              child: Hero(
+                                tag: productHeroTag('home', widget.product),
+                                child: Image.asset(
+                                  widget.product.image,
+                                  fit: BoxFit.contain,
+                                  errorBuilder: (context, error, stackTrace) =>
+                                      Center(
+                                        child: Container(
+                                          padding: const EdgeInsets.all(20),
+                                          decoration: BoxDecoration(
+                                            color: const Color(
+                                              0xFF6C63FF,
+                                            ).withOpacity(0.1),
+                                            shape: BoxShape.circle,
+                                          ),
+                                          child: const Icon(
+                                            Icons.shopping_bag_outlined,
+                                            size: 40,
+                                            color: Color(0xFF6C63FF),
+                                          ),
                                         ),
                                       ),
-                                    ),
+                                ),
                               ),
                             ),
                           ),
