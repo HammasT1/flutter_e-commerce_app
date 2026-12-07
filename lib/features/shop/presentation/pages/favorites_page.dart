@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_ecommerce_app/main.dart';
 import '../widgets/product_navigation.dart';
 import 'package:flutter_ecommerce_app/core/theme/app_palette.dart';
+import '../widgets/fly_to_cart.dart';
 
 class FavoritesPage extends StatelessWidget {
   const FavoritesPage({super.key});
@@ -52,6 +53,14 @@ class FavoritesPage extends StatelessWidget {
           ),
         ),
         actions: [
+          Container(
+            margin: const EdgeInsets.only(right: 8),
+            decoration: BoxDecoration(
+              color: Colors.white.withValues(alpha: 0.2),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: const CartIconButton(),
+          ),
           BlocBuilder<FavoritesBloc, FavoritesState>(
             builder: (context, state) {
               if (state.favorites.isEmpty) return const SizedBox.shrink();
@@ -449,6 +458,7 @@ class _FavoriteProductCard extends StatelessWidget {
                                 child: InkWell(
                                   borderRadius: BorderRadius.circular(12),
                                   onTap: () {
+                                    flyToCart(context, product.image);
                                     context.read<CartBloc>().add(
                                       AddToCart(product),
                                     );

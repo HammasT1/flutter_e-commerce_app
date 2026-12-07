@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_ecommerce_app/features/shop/domain/entities/product.dart';
 import 'package:flutter_ecommerce_app/main.dart';
 import 'package:flutter_ecommerce_app/core/theme/app_palette.dart';
+import '../widgets/fly_to_cart.dart';
 
 class ProductDetailsPage extends StatefulWidget {
   final Product product;
@@ -159,6 +160,21 @@ class _ProductDetailsPageState extends State<ProductDetailsPage>
                     );
                   },
                 ),
+              ),
+              Container(
+                margin: const EdgeInsets.fromLTRB(0, 8, 8, 8),
+                decoration: BoxDecoration(
+                  color: context.palette.surface,
+                  borderRadius: BorderRadius.circular(12),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.1),
+                      blurRadius: 8,
+                      offset: const Offset(0, 2),
+                    ),
+                  ],
+                ),
+                child: const CartIconButton(iconColor: Color(0xFF6C63FF)),
               ),
             ],
           ),
@@ -452,6 +468,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage>
                 duration: const Duration(milliseconds: 300),
                 child: ElevatedButton(
                   onPressed: () {
+                    flyToCart(context, widget.product.image);
                     context.read<CartBloc>().add(AddToCart(widget.product));
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(

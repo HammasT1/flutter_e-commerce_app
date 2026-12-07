@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_ecommerce_app/main.dart';
 import 'package:flutter_ecommerce_app/features/shop/domain/entities/product.dart';
-import 'cart_page.dart';
 import 'favorites_page.dart';
 import '../widgets/product_navigation.dart';
 import 'package:flutter_ecommerce_app/core/theme/app_palette.dart';
 import 'package:flutter_ecommerce_app/core/theme/theme_cubit.dart';
+import '../widgets/fly_to_cart.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -223,54 +223,7 @@ class _HomePageState extends State<HomePage> {
               color: Colors.white.withOpacity(0.2),
               borderRadius: BorderRadius.circular(12),
             ),
-            child: BlocBuilder<CartBloc, CartState>(
-              builder: (context, cartState) {
-                return Stack(
-                  children: [
-                    IconButton(
-                      icon: const Icon(Icons.shopping_cart_outlined, size: 24),
-                      tooltip: 'Cart',
-                      onPressed: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (newContext) => BlocProvider.value(
-                              value: context.read<CartBloc>(),
-                              child: const CartPage(),
-                            ),
-                          ),
-                        );
-                      },
-                    ),
-                    if (cartState.totalItems > 0)
-                      Positioned(
-                        right: 8,
-                        top: 8,
-                        child: Container(
-                          padding: const EdgeInsets.all(4),
-                          decoration: const BoxDecoration(
-                            color: Color(0xFFFF6584),
-                            shape: BoxShape.circle,
-                          ),
-                          constraints: const BoxConstraints(
-                            minWidth: 16,
-                            minHeight: 16,
-                          ),
-                          child: Text(
-                            '${cartState.totalItems}',
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 10,
-                              fontWeight: FontWeight.bold,
-                            ),
-                            textAlign: TextAlign.center,
-                          ),
-                        ),
-                      ),
-                  ],
-                );
-              },
-            ),
+            child: const CartIconButton(),
           ),
         ],
       ),
@@ -777,6 +730,9 @@ class _ProductCardState extends State<_ProductCard>
   late AnimationController _controller;
   late Animation<double> _scaleAnimation;
 
+  /// Product image area, where the fly-to-cart animation starts.
+  final _imageKey = GlobalKey();
+
   @override
   void initState() {
     super.initState();
@@ -834,6 +790,7 @@ class _ProductCardState extends State<_ProductCard>
                       child: Stack(
                         children: [
                           Container(
+                            key: _imageKey,
                             width: double.infinity,
                             decoration: BoxDecoration(
                               gradient: LinearGradient(
@@ -1062,7 +1019,10 @@ class _ProductCardState extends State<_ProductCard>
                                   child: InkWell(
                                     borderRadius: BorderRadius.circular(12),
                                     onTap: () {
-                                      // Add to cart action
+                                      flyToCart(
+                                        _imageKey.currentContext ?? context,
+                                        widget.product.image,
+                                      );
                                       context.read<CartBloc>().add(
                                         AddToCart(widget.product),
                                       );
