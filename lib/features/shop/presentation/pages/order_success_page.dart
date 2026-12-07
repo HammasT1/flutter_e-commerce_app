@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_ecommerce_app/features/shop/presentation/bloc/order_bloc.dart';
 import 'package:intl/intl.dart';
+import 'package:flutter_ecommerce_app/core/theme/app_palette.dart';
 
 class OrderSuccessPage extends StatelessWidget {
   const OrderSuccessPage({super.key});
@@ -9,7 +10,7 @@ class OrderSuccessPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF5F7FA),
+      backgroundColor: context.palette.background,
       appBar: AppBar(
         title: const Text(
           'Order Confirmed',
@@ -70,19 +71,22 @@ class OrderSuccessPage extends StatelessWidget {
                 const SizedBox(height: 32),
 
                 // Success Message
-                const Text(
+                Text(
                   'Order Placed Successfully!',
                   style: TextStyle(
                     fontSize: 28,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF2D3142),
+                    color: context.palette.textPrimary,
                   ),
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 12),
                 Text(
                   'Thank you for your purchase!',
-                  style: TextStyle(fontSize: 16, color: Colors.grey[600]),
+                  style: TextStyle(
+                    fontSize: 16,
+                    color: context.palette.textSubtle,
+                  ),
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 32),
@@ -91,7 +95,7 @@ class OrderSuccessPage extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.all(24),
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: context.palette.surface,
                     borderRadius: BorderRadius.circular(20),
                     boxShadow: [
                       BoxShadow(
@@ -119,20 +123,21 @@ class OrderSuccessPage extends StatelessWidget {
                             ),
                           ),
                           const SizedBox(width: 12),
-                          const Text(
+                          Text(
                             'Order Details',
                             style: TextStyle(
                               fontSize: 20,
                               fontWeight: FontWeight.bold,
-                              color: Color(0xFF2D3142),
+                              color: context.palette.textPrimary,
                             ),
                           ),
                         ],
                       ),
                       const Divider(height: 32),
-                      _buildDetailRow('Order ID', latestOrder.id),
+                      _buildDetailRow(context, 'Order ID', latestOrder.id),
                       const SizedBox(height: 12),
                       _buildDetailRow(
+                        context,
                         'Date',
                         DateFormat(
                           'MMM dd, yyyy • hh:mm a',
@@ -140,14 +145,20 @@ class OrderSuccessPage extends StatelessWidget {
                       ),
                       const SizedBox(height: 12),
                       _buildDetailRow(
+                        context,
                         'Status',
                         latestOrder.status,
                         isStatus: true,
                       ),
                       const SizedBox(height: 12),
-                      _buildDetailRow('Items', '${latestOrder.items.length}'),
+                      _buildDetailRow(
+                        context,
+                        'Items',
+                        '${latestOrder.items.length}',
+                      ),
                       const SizedBox(height: 12),
                       _buildDetailRow(
+                        context,
                         'Total Amount',
                         '\$${latestOrder.total.toStringAsFixed(2)}',
                         isBold: true,
@@ -161,7 +172,7 @@ class OrderSuccessPage extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.all(24),
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: context.palette.surface,
                     borderRadius: BorderRadius.circular(20),
                     boxShadow: [
                       BoxShadow(
@@ -189,22 +200,26 @@ class OrderSuccessPage extends StatelessWidget {
                             ),
                           ),
                           const SizedBox(width: 12),
-                          const Text(
+                          Text(
                             'Shipping Information',
                             style: TextStyle(
                               fontSize: 20,
                               fontWeight: FontWeight.bold,
-                              color: Color(0xFF2D3142),
+                              color: context.palette.textPrimary,
                             ),
                           ),
                         ],
                       ),
                       const Divider(height: 32),
-                      _buildDetailRow('Customer', latestOrder.customerName),
+                      _buildDetailRow(
+                        context,
+                        'Customer',
+                        latestOrder.customerName,
+                      ),
                       const SizedBox(height: 12),
-                      _buildDetailRow('Phone', latestOrder.phone),
+                      _buildDetailRow(context, 'Phone', latestOrder.phone),
                       const SizedBox(height: 12),
-                      _buildDetailRow('Address', latestOrder.address),
+                      _buildDetailRow(context, 'Address', latestOrder.address),
                     ],
                   ),
                 ),
@@ -283,6 +298,7 @@ class OrderSuccessPage extends StatelessWidget {
   }
 
   Widget _buildDetailRow(
+    BuildContext context,
     String label,
     String value, {
     bool isBold = false,
@@ -294,7 +310,7 @@ class OrderSuccessPage extends StatelessWidget {
       children: [
         Text(
           label,
-          style: const TextStyle(fontSize: 15, color: Color(0xFF9CA3AF)),
+          style: TextStyle(fontSize: 15, color: context.palette.iconMuted),
         ),
         const SizedBox(width: 16),
         Flexible(
@@ -322,7 +338,7 @@ class OrderSuccessPage extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 15,
                     fontWeight: isBold ? FontWeight.bold : FontWeight.w600,
-                    color: const Color(0xFF2D3142),
+                    color: context.palette.textPrimary,
                   ),
                   textAlign: TextAlign.end,
                 ),

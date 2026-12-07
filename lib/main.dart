@@ -2,9 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_ecommerce_app/features/shop/presentation/bloc/order_bloc.dart';
 import 'package:get_it/get_it.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:equatable/equatable.dart';
 
 // Import clean architecture layers
+import 'core/theme/app_theme.dart';
+import 'core/theme/theme_cubit.dart';
 import 'features/shop/domain/entities/product.dart';
 import 'features/shop/domain/repositories/shop_repository.dart';
 import 'features/shop/domain/usecases/get_products.dart';
@@ -63,7 +66,11 @@ class ShopError extends ShopState {
 
 final sl = GetIt.instance;
 
-void init() {
+Future<void> init() async {
+  // Local storage
+  final prefs = await SharedPreferences.getInstance();
+  sl.registerSingleton<SharedPreferences>(prefs);
+
   // Repository
   sl.registerLazySingleton<ShopRepository>(() => ShopRepositoryImpl());
 
@@ -75,10 +82,12 @@ void init() {
   sl.registerFactory(() => CartBloc());
   sl.registerFactory(() => FavoritesBloc());
   sl.registerFactory(() => OrderBloc());
+  sl.registerLazySingleton(() => ThemeCubit(sl()));
 }
 
-void main() {
-  init();
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await init();
   runApp(const MyApp());
 }
 
@@ -93,71 +102,17 @@ class MyApp extends StatelessWidget {
         BlocProvider(create: (context) => sl<CartBloc>()),
         BlocProvider(create: (context) => sl<FavoritesBloc>()),
         BlocProvider(create: (context) => sl<OrderBloc>()),
+        BlocProvider.value(value: sl<ThemeCubit>()),
       ],
-      child: MaterialApp(
-        debugShowCheckedModeBanner: false,
-        title: 'E-Commerce Portfolio',
-        theme: ThemeData(
-          useMaterial3: true,
-          colorScheme: ColorScheme.fromSeed(
-            seedColor: const Color(0xFF6C63FF),
-            primary: const Color(0xFF6C63FF),
-            secondary: const Color(0xFFFF6584),
-            brightness: Brightness.light,
-          ),
-          scaffoldBackgroundColor: const Color(0xFFF5F7FA),
-          appBarTheme: const AppBarTheme(
-            elevation: 0,
-            centerTitle: true,
-            backgroundColor: Colors.transparent,
-            titleTextStyle: TextStyle(
-              fontSize: 22,
-              fontWeight: FontWeight.bold,
-              color: Colors.white,
-              letterSpacing: 0.5,
-            ),
-            iconTheme: IconThemeData(color: Colors.white),
-          ),
-          cardTheme: CardThemeData(
-            elevation: 8,
-            shadowColor: Colors.black.withOpacity(0.1),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(20),
-            ),
-            margin: EdgeInsets.zero,
-          ),
-          elevatedButtonTheme: ElevatedButtonThemeData(
-            style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF6C63FF),
-              foregroundColor: Colors.white,
-              padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
-              elevation: 4,
-              shadowColor: const Color(0xFF6C63FF).withOpacity(0.4),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(16),
-              ),
-              textStyle: const TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
-                letterSpacing: 0.5,
-              ),
-            ),
-          ),
-          textTheme: const TextTheme(
-            displayLarge: TextStyle(
-              fontSize: 32,
-              fontWeight: FontWeight.bold,
-              color: Color(0xFF2D3142),
-            ),
-            bodyLarge: TextStyle(
-              fontSize: 16,
-              color: Color(0xFF4F5665),
-              height: 1.5,
-            ),
-            bodyMedium: TextStyle(fontSize: 14, color: Color(0xFF9CA3AF)),
-          ),
+      child: BlocBuilder<ThemeCubit, ThemeMode>(
+        builder: (context, themeMode) => MaterialApp(
+          debugShowCheckedModeBanner: false,
+          title: 'E-Commerce Portfolio',
+          theme: AppTheme.light,
+          darkTheme: AppTheme.dark,
+          themeMode: themeMode,
+          home: const HomePage(),
         ),
-        home: const HomePage(),
       ),
     );
   }

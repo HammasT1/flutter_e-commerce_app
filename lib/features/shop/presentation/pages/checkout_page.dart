@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_ecommerce_app/features/shop/presentation/bloc/order_bloc.dart';
 import 'package:flutter_ecommerce_app/main.dart';
 import 'order_success_page.dart';
+import 'package:flutter_ecommerce_app/core/theme/app_palette.dart';
 
 class CheckoutPage extends StatefulWidget {
   const CheckoutPage({super.key});
@@ -32,7 +33,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF5F7FA),
+      backgroundColor: context.palette.background,
       appBar: AppBar(
         title: const Text(
           'Checkout',
@@ -72,7 +73,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
                     'Your cart is empty',
                     style: TextStyle(
                       fontSize: 20,
-                      color: Colors.grey[600],
+                      color: context.palette.textSubtle,
                       fontWeight: FontWeight.w500,
                     ),
                   ),
@@ -220,10 +221,10 @@ class _CheckoutPageState extends State<CheckoutPage> {
   Widget _buildSectionTitle(String title) {
     return Text(
       title,
-      style: const TextStyle(
+      style: TextStyle(
         fontSize: 20,
         fontWeight: FontWeight.bold,
-        color: Color(0xFF2D3142),
+        color: context.palette.textPrimary,
       ),
     );
   }
@@ -232,7 +233,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.palette.surface,
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
@@ -247,16 +248,19 @@ class _CheckoutPageState extends State<CheckoutPage> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text(
+              Text(
                 'Items',
-                style: TextStyle(fontSize: 16, color: Color(0xFF4F5665)),
+                style: TextStyle(
+                  fontSize: 16,
+                  color: context.palette.textSecondary,
+                ),
               ),
               Text(
                 '${cartState.totalItems}',
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w600,
-                  color: Color(0xFF2D3142),
+                  color: context.palette.textPrimary,
                 ),
               ),
             ],
@@ -265,16 +269,19 @@ class _CheckoutPageState extends State<CheckoutPage> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text(
+              Text(
                 'Subtotal',
-                style: TextStyle(fontSize: 16, color: Color(0xFF4F5665)),
+                style: TextStyle(
+                  fontSize: 16,
+                  color: context.palette.textSecondary,
+                ),
               ),
               Text(
                 '\$${cartState.totalPrice.toStringAsFixed(2)}',
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w600,
-                  color: Color(0xFF2D3142),
+                  color: context.palette.textPrimary,
                 ),
               ),
             ],
@@ -283,9 +290,12 @@ class _CheckoutPageState extends State<CheckoutPage> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text(
+              Text(
                 'Shipping',
-                style: TextStyle(fontSize: 16, color: Color(0xFF4F5665)),
+                style: TextStyle(
+                  fontSize: 16,
+                  color: context.palette.textSecondary,
+                ),
               ),
               Text(
                 cartState.totalPrice >= 100 ? 'FREE' : '\$10.00',
@@ -294,7 +304,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
                   fontWeight: FontWeight.w600,
                   color: cartState.totalPrice >= 100
                       ? const Color(0xFF10B981)
-                      : const Color(0xFF2D3142),
+                      : context.palette.textPrimary,
                 ),
               ),
             ],
@@ -303,12 +313,12 @@ class _CheckoutPageState extends State<CheckoutPage> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text(
+              Text(
                 'Total',
                 style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF2D3142),
+                  color: context.palette.textPrimary,
                 ),
               ),
               Container(
@@ -355,14 +365,14 @@ class _CheckoutPageState extends State<CheckoutPage> {
         labelText: label,
         prefixIcon: Icon(icon, color: const Color(0xFF6C63FF)),
         filled: true,
-        fillColor: Colors.white,
+        fillColor: context.palette.surface,
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide.none,
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide(color: Colors.grey[200]!, width: 1),
+          borderSide: BorderSide(color: context.palette.border, width: 1),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
@@ -380,7 +390,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.palette.surface,
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
@@ -405,7 +415,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
             ),
           ),
           const SizedBox(width: 16),
-          const Expanded(
+          Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -414,13 +424,16 @@ class _CheckoutPageState extends State<CheckoutPage> {
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF2D3142),
+                    color: context.palette.textPrimary,
                   ),
                 ),
                 SizedBox(height: 4),
                 Text(
                   'Pay when you receive your order',
-                  style: TextStyle(fontSize: 14, color: Color(0xFF9CA3AF)),
+                  style: TextStyle(
+                    fontSize: 14,
+                    color: context.palette.iconMuted,
+                  ),
                 ),
               ],
             ),

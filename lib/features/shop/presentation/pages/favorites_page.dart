@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_ecommerce_app/main.dart';
 import '../widgets/product_navigation.dart';
+import 'package:flutter_ecommerce_app/core/theme/app_palette.dart';
 
 class FavoritesPage extends StatelessWidget {
   const FavoritesPage({super.key});
@@ -108,7 +109,7 @@ class FavoritesPage extends StatelessWidget {
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   colors: [
-                    const Color(0xFFF5F7FA),
+                    context.palette.background,
                     Colors.white.withOpacity(0.9),
                   ],
                   begin: Alignment.topCenter,
@@ -132,18 +133,21 @@ class FavoritesPage extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 32),
-                    const Text(
+                    Text(
                       'No Favorites Yet',
                       style: TextStyle(
                         fontSize: 24,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF2D3142),
+                        color: context.palette.textPrimary,
                       ),
                     ),
                     const SizedBox(height: 12),
-                    const Text(
+                    Text(
                       'Start adding products you love!',
-                      style: TextStyle(fontSize: 16, color: Color(0xFF4F5665)),
+                      style: TextStyle(
+                        fontSize: 16,
+                        color: context.palette.textSecondary,
+                      ),
                     ),
                     const SizedBox(height: 32),
                     ElevatedButton.icon(
@@ -164,7 +168,7 @@ class FavoritesPage extends StatelessWidget {
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 colors: [
-                  const Color(0xFFF5F7FA),
+                  context.palette.background,
                   Colors.white.withOpacity(0.9),
                 ],
                 begin: Alignment.topCenter,
@@ -184,12 +188,12 @@ class FavoritesPage extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text(
+                        Text(
                           'My Favorites',
                           style: TextStyle(
                             fontSize: 28,
                             fontWeight: FontWeight.bold,
-                            color: Color(0xFF2D3142),
+                            color: context.palette.textPrimary,
                             letterSpacing: 0.5,
                           ),
                         ),
@@ -198,7 +202,7 @@ class FavoritesPage extends StatelessWidget {
                           '${state.favorites.length} ${state.favorites.length == 1 ? 'item' : 'items'}',
                           style: TextStyle(
                             fontSize: 14,
-                            color: Colors.grey[600],
+                            color: context.palette.textSubtle,
                           ),
                         ),
                         const SizedBox(height: 20),
@@ -251,7 +255,7 @@ class _FavoriteProductCard extends StatelessWidget {
         ],
       ),
       child: Material(
-        color: Colors.white,
+        color: context.palette.surface,
         borderRadius: BorderRadius.circular(24),
         child: InkWell(
           borderRadius: BorderRadius.circular(24),
@@ -271,8 +275,8 @@ class _FavoriteProductCard extends StatelessWidget {
                           decoration: BoxDecoration(
                             gradient: LinearGradient(
                               colors: [
-                                const Color(0xFFF5F7FA),
-                                Colors.grey[100]!,
+                                context.palette.background,
+                                context.palette.surfaceAlt,
                               ],
                               begin: Alignment.topLeft,
                               end: Alignment.bottomRight,
@@ -348,7 +352,7 @@ class _FavoriteProductCard extends StatelessWidget {
                             child: Container(
                               padding: const EdgeInsets.all(8),
                               decoration: BoxDecoration(
-                                color: Colors.white,
+                                color: context.palette.surface,
                                 shape: BoxShape.circle,
                                 boxShadow: [
                                   BoxShadow(
@@ -379,11 +383,11 @@ class _FavoriteProductCard extends StatelessWidget {
                           product.title,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontWeight: FontWeight.w600,
                             fontSize: 14,
                             height: 1.3,
-                            color: Color(0xFF2D3142),
+                            color: context.palette.textPrimary,
                           ),
                         ),
                         const SizedBox(height: 8),
@@ -400,7 +404,7 @@ class _FavoriteProductCard extends StatelessWidget {
                                     'Price',
                                     style: TextStyle(
                                       fontSize: 10,
-                                      color: Colors.grey[600],
+                                      color: context.palette.textSubtle,
                                       fontWeight: FontWeight.w500,
                                     ),
                                   ),

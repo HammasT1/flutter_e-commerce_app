@@ -1,14 +1,12 @@
 // Renders every screen at common phone sizes and fails if any layout
 // overflows (the yellow/black striped "RenderFlex overflowed" error).
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'helpers/pump_app.dart';
 import 'helpers/test_fonts.dart';
 
 import 'package:flutter_ecommerce_app/main.dart';
-import 'package:flutter_ecommerce_app/features/shop/data/repositories/shop_repository_impl.dart';
-import 'package:flutter_ecommerce_app/features/shop/domain/usecases/get_products.dart';
 import 'package:flutter_ecommerce_app/features/shop/presentation/pages/home_page.dart';
 import 'package:flutter_ecommerce_app/features/shop/presentation/pages/cart_page.dart';
 import 'package:flutter_ecommerce_app/features/shop/presentation/pages/favorites_page.dart';
@@ -45,56 +43,45 @@ final pages = <String, Widget Function()>{
   'Order success': () => const OrderSuccessPage(),
 };
 
-Widget wrap(Widget page) {
-  final cart = CartBloc()..add(AddToCart(sampleProduct));
-  final favorites = FavoritesBloc()..add(ToggleFavorite(sampleProduct));
-  return MultiBlocProvider(
-    providers: [
-      BlocProvider(
-        create: (_) =>
-            ShopBloc(GetProducts(ShopRepositoryImpl()))..add(LoadProducts()),
-      ),
-      BlocProvider.value(value: cart),
-      BlocProvider.value(value: favorites),
-      BlocProvider(create: (_) => OrderBloc()),
-    ],
-    child: MaterialApp(home: page),
-  );
-}
-
 void main() {
   setUpAll(loadRealFonts);
 
-  for (final size in sizes.entries) {
-    for (final page in pages.entries) {
-      testWidgets('${page.key} has no overflow on ${size.key}', (tester) async {
-        tester.view.physicalSize = size.value;
-        tester.view.devicePixelRatio = 1.0;
-        addTearDown(tester.view.reset);
+  for (final mode in [ThemeMode.light, ThemeMode.dark]) {
+    for (final size in sizes.entries) {
+      for (final page in pages.entries) {
+        final name = '${page.key} has no overflow on ${size.key}, ${mode.name}';
+        testWidgets(name, (tester) async {
+          final overflows = <String>[];
+          final original = FlutterError.onError;
+          FlutterError.onError = (details) {
+            final text = details.exceptionAsString();
+            if (text.contains('overflowed')) {
+              final where = RegExp(
+                r'lib/[\w/]+\.dart:\d+',
+              ).firstMatch(details.toString())?.group(0);
+              overflows.add('${text.split('\n').first} at $where');
+            } else {
+              original?.call(details);
+            }
+          };
 
-        final overflows = <String>[];
-        final original = FlutterError.onError;
-        FlutterError.onError = (details) {
-          final text = details.exceptionAsString();
-          if (text.contains('overflowed')) {
-            final where = RegExp(
-              r'lib/[\w/]+\.dart:\d+',
-            ).firstMatch(details.toString())?.group(0);
-            overflows.add('${text.split('\n').first} at $where');
-          } else {
-            original?.call(details);
-          }
-        };
+          final theme = await tester.runAsync(
+            () => createThemeCubit({'theme_mode': mode.name}),
+          );
+          await pumpApp(
+            tester,
+            page: page.value(),
+            size: size.value,
+            theme: theme,
+            cart: CartBloc()..add(AddToCart(sampleProduct)),
+            favorites: FavoritesBloc()..add(ToggleFavorite(sampleProduct)),
+          );
 
-        await tester.pumpWidget(wrap(page.value()));
-        // Let the fake 1 s product load and entrance animations finish.
-        for (var i = 0; i < 30; i++) {
-          await tester.pump(const Duration(milliseconds: 100));
-        }
-
-        FlutterError.onError = original;
-        expect(overflows, isEmpty, reason: overflows.join('\n'));
-      });
+          FlutterError.onError = original;
+          expect(overflows, isEmpty, reason: overflows.join('\n'));
+          await settleTimers(tester);
+        });
+      }
     }
   }
 }

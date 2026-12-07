@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_ecommerce_app/main.dart';
 import 'checkout_page.dart';
 import '../widgets/product_navigation.dart';
+import 'package:flutter_ecommerce_app/core/theme/app_palette.dart';
 
 class CartPage extends StatelessWidget {
   const CartPage({super.key});
@@ -107,7 +108,7 @@ class CartPage extends StatelessWidget {
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   colors: [
-                    const Color(0xFFF5F7FA),
+                    context.palette.background,
                     Colors.white.withOpacity(0.9),
                   ],
                   begin: Alignment.topCenter,
@@ -131,18 +132,21 @@ class CartPage extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 32),
-                    const Text(
+                    Text(
                       'Your Cart is Empty',
                       style: TextStyle(
                         fontSize: 24,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF2D3142),
+                        color: context.palette.textPrimary,
                       ),
                     ),
                     const SizedBox(height: 12),
-                    const Text(
+                    Text(
                       'Add some products to get started!',
-                      style: TextStyle(fontSize: 16, color: Color(0xFF4F5665)),
+                      style: TextStyle(
+                        fontSize: 16,
+                        color: context.palette.textSecondary,
+                      ),
                     ),
                     const SizedBox(height: 32),
                     ElevatedButton.icon(
@@ -160,7 +164,7 @@ class CartPage extends StatelessWidget {
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 colors: [
-                  const Color(0xFFF5F7FA),
+                  context.palette.background,
                   Colors.white.withOpacity(0.9),
                 ],
                 begin: Alignment.topCenter,
@@ -200,7 +204,7 @@ class _CartItemCard extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: 16),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.palette.surface,
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(
@@ -226,7 +230,10 @@ class _CartItemCard extends StatelessWidget {
                   height: 90,
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
-                      colors: [const Color(0xFFF5F7FA), Colors.grey[100]!],
+                      colors: [
+                        context.palette.background,
+                        context.palette.surfaceAlt,
+                      ],
                     ),
                     borderRadius: BorderRadius.circular(16),
                   ),
@@ -258,10 +265,10 @@ class _CartItemCard extends StatelessWidget {
                         cartItem.product.title,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w600,
-                          color: Color(0xFF2D3142),
+                          color: context.palette.textPrimary,
                           height: 1.3,
                         ),
                       ),
@@ -283,7 +290,7 @@ class _CartItemCard extends StatelessWidget {
                   children: [
                     Container(
                       decoration: BoxDecoration(
-                        color: const Color(0xFFF5F7FA),
+                        color: context.palette.background,
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Column(
@@ -312,15 +319,15 @@ class _CartItemCard extends StatelessWidget {
                               horizontal: 12,
                               vertical: 4,
                             ),
-                            decoration: const BoxDecoration(
-                              color: Colors.white,
+                            decoration: BoxDecoration(
+                              color: context.palette.surface,
                             ),
                             child: Text(
                               '${cartItem.quantity}',
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.bold,
-                                color: Color(0xFF2D3142),
+                                color: context.palette.textPrimary,
                               ),
                             ),
                           ),
@@ -410,7 +417,7 @@ class _CartSummary extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.palette.surface,
         borderRadius: const BorderRadius.only(
           topLeft: Radius.circular(32),
           topRight: Radius.circular(32),
@@ -430,16 +437,19 @@ class _CartSummary extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Text(
+                Text(
                   'Subtotal',
-                  style: TextStyle(fontSize: 16, color: Color(0xFF4F5665)),
+                  style: TextStyle(
+                    fontSize: 16,
+                    color: context.palette.textSecondary,
+                  ),
                 ),
                 Text(
                   '\$${state.totalPrice.toStringAsFixed(2)}',
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
-                    color: Color(0xFF2D3142),
+                    color: context.palette.textPrimary,
                   ),
                 ),
               ],
@@ -448,9 +458,12 @@ class _CartSummary extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Text(
+                Text(
                   'Shipping',
-                  style: TextStyle(fontSize: 16, color: Color(0xFF4F5665)),
+                  style: TextStyle(
+                    fontSize: 16,
+                    color: context.palette.textSecondary,
+                  ),
                 ),
                 Text(
                   state.totalPrice > 100 ? 'FREE' : '\$10.00',
@@ -459,7 +472,7 @@ class _CartSummary extends StatelessWidget {
                     fontWeight: FontWeight.w600,
                     color: state.totalPrice > 100
                         ? const Color(0xFF6C63FF)
-                        : const Color(0xFF2D3142),
+                        : context.palette.textPrimary,
                   ),
                 ),
               ],
@@ -471,12 +484,12 @@ class _CartSummary extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Text(
+                Text(
                   'Total',
                   style: TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF2D3142),
+                    color: context.palette.textPrimary,
                   ),
                 ),
                 Text(

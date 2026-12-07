@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_ecommerce_app/features/shop/domain/entities/product.dart';
 import 'package:flutter_ecommerce_app/main.dart';
+import 'package:flutter_ecommerce_app/core/theme/app_palette.dart';
 
 class ProductDetailsPage extends StatefulWidget {
   final Product product;
@@ -51,7 +52,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF5F7FA),
+      backgroundColor: context.palette.background,
       body: CustomScrollView(
         slivers: [
           // App Bar
@@ -109,7 +110,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage>
             leading: Container(
               margin: const EdgeInsets.all(8),
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: context.palette.surface,
                 borderRadius: BorderRadius.circular(12),
                 boxShadow: [
                   BoxShadow(
@@ -128,7 +129,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage>
               Container(
                 margin: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: context.palette.surface,
                   borderRadius: BorderRadius.circular(12),
                   boxShadow: [
                     BoxShadow(
@@ -177,7 +178,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage>
                       margin: const EdgeInsets.symmetric(horizontal: 24),
                       padding: const EdgeInsets.all(24),
                       decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: context.palette.surface,
                         borderRadius: BorderRadius.circular(24),
                         boxShadow: [
                           BoxShadow(
@@ -230,10 +231,10 @@ class _ProductDetailsPageState extends State<ProductDetailsPage>
                             widget.product.title,
                             maxLines: 3,
                             overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 28,
                               fontWeight: FontWeight.bold,
-                              color: Color(0xFF2D3142),
+                              color: context.palette.textPrimary,
                               height: 1.3,
                             ),
                           ),
@@ -273,7 +274,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage>
                                   '\$${widget.product.oldPrice!.toStringAsFixed(2)}',
                                   style: TextStyle(
                                     fontSize: 18,
-                                    color: Colors.grey[500],
+                                    color: context.palette.textHint,
                                     decoration: TextDecoration.lineThrough,
                                   ),
                                 ),
@@ -311,7 +312,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage>
                       margin: const EdgeInsets.symmetric(horizontal: 24),
                       padding: const EdgeInsets.all(24),
                       decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: context.palette.surface,
                         borderRadius: BorderRadius.circular(24),
                         boxShadow: [
                           BoxShadow(
@@ -341,12 +342,12 @@ class _ProductDetailsPageState extends State<ProductDetailsPage>
                                 ),
                               ),
                               const SizedBox(width: 12),
-                              const Text(
+                              Text(
                                 'Description',
                                 style: TextStyle(
                                   fontSize: 20,
                                   fontWeight: FontWeight.bold,
-                                  color: Color(0xFF2D3142),
+                                  color: context.palette.textPrimary,
                                 ),
                               ),
                             ],
@@ -358,9 +359,9 @@ class _ProductDetailsPageState extends State<ProductDetailsPage>
                                 : 'No description available.',
                             maxLines: 10,
                             overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 16,
-                              color: Color(0xFF4F5665),
+                              color: context.palette.textSecondary,
                               height: 1.6,
                             ),
                           ),
@@ -375,7 +376,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage>
                       margin: const EdgeInsets.symmetric(horizontal: 24),
                       padding: const EdgeInsets.all(24),
                       decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: context.palette.surface,
                         borderRadius: BorderRadius.circular(24),
                         boxShadow: [
                           BoxShadow(
@@ -431,7 +432,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage>
       bottomSheet: Container(
         padding: const EdgeInsets.all(24),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.palette.surface,
           boxShadow: [
             BoxShadow(
               color: Colors.black.withOpacity(0.05),
@@ -537,10 +538,10 @@ class _ProductDetailsPageState extends State<ProductDetailsPage>
         const SizedBox(width: 8),
         Text(
           rating.toStringAsFixed(1),
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 15,
             fontWeight: FontWeight.bold,
-            color: Color(0xFF2D3142),
+            color: context.palette.textPrimary,
           ),
         ),
         const SizedBox(width: 6),
@@ -548,7 +549,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage>
           child: Text(
             '(${widget.product.reviewCount} reviews)',
             overflow: TextOverflow.ellipsis,
-            style: TextStyle(fontSize: 14, color: Colors.grey[600]),
+            style: TextStyle(fontSize: 14, color: context.palette.textSubtle),
           ),
         ),
       ],
@@ -577,9 +578,9 @@ class _ProductDetailsPageState extends State<ProductDetailsPage>
                 label,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 14,
-                  color: Color(0xFF9CA3AF),
+                  color: context.palette.iconMuted,
                   fontWeight: FontWeight.w500,
                 ),
               ),
@@ -588,9 +589,9 @@ class _ProductDetailsPageState extends State<ProductDetailsPage>
                 value,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 16,
-                  color: Color(0xFF2D3142),
+                  color: context.palette.textPrimary,
                   fontWeight: FontWeight.w600,
                 ),
               ),

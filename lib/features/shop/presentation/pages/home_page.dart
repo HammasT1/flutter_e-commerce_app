@@ -5,6 +5,8 @@ import 'package:flutter_ecommerce_app/features/shop/domain/entities/product.dart
 import 'cart_page.dart';
 import 'favorites_page.dart';
 import '../widgets/product_navigation.dart';
+import 'package:flutter_ecommerce_app/core/theme/app_palette.dart';
+import 'package:flutter_ecommerce_app/core/theme/theme_cubit.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -78,6 +80,32 @@ class _HomePageState extends State<HomePage> {
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: AppBar(
+        leading: Container(
+          margin: const EdgeInsets.only(left: 8),
+          decoration: BoxDecoration(
+            color: Colors.white.withOpacity(0.2),
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: IconButton(
+            tooltip: context.isDarkMode ? 'Light mode' : 'Dark mode',
+            onPressed: () =>
+                context.read<ThemeCubit>().toggle(Theme.of(context).brightness),
+            icon: AnimatedSwitcher(
+              duration: const Duration(milliseconds: 350),
+              transitionBuilder: (child, animation) => RotationTransition(
+                turns: Tween(begin: 0.5, end: 1.0).animate(animation),
+                child: FadeTransition(opacity: animation, child: child),
+              ),
+              child: Icon(
+                context.isDarkMode
+                    ? Icons.light_mode_rounded
+                    : Icons.dark_mode_rounded,
+                key: ValueKey(context.isDarkMode),
+                size: 24,
+              ),
+            ),
+          ),
+        ),
         title: const Text(
           "Flutter E-commerce App",
           style: TextStyle(
@@ -253,7 +281,7 @@ class _HomePageState extends State<HomePage> {
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   colors: [
-                    const Color(0xFFF5F7FA),
+                    context.palette.background,
                     Colors.white.withOpacity(0.9),
                   ],
                   begin: Alignment.topCenter,
@@ -267,7 +295,7 @@ class _HomePageState extends State<HomePage> {
                     Container(
                       padding: const EdgeInsets.all(20),
                       decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: context.palette.surface,
                         borderRadius: BorderRadius.circular(20),
                         boxShadow: [
                           BoxShadow(
@@ -283,12 +311,12 @@ class _HomePageState extends State<HomePage> {
                       ),
                     ),
                     const SizedBox(height: 24),
-                    const Text(
+                    Text(
                       'Loading Products...',
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w500,
-                        color: Color(0xFF4F5665),
+                        color: context.palette.textSecondary,
                       ),
                     ),
                   ],
@@ -302,7 +330,7 @@ class _HomePageState extends State<HomePage> {
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   colors: [
-                    const Color(0xFFF5F7FA),
+                    context.palette.background,
                     Colors.white.withOpacity(0.9),
                   ],
                   begin: Alignment.topCenter,
@@ -314,7 +342,7 @@ class _HomePageState extends State<HomePage> {
                   margin: const EdgeInsets.all(32),
                   padding: const EdgeInsets.all(32),
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: context.palette.surface,
                     borderRadius: BorderRadius.circular(24),
                     boxShadow: [
                       BoxShadow(
@@ -340,20 +368,20 @@ class _HomePageState extends State<HomePage> {
                         ),
                       ),
                       const SizedBox(height: 24),
-                      const Text(
+                      Text(
                         'Oops!',
                         style: TextStyle(
                           fontSize: 24,
                           fontWeight: FontWeight.bold,
-                          color: Color(0xFF2D3142),
+                          color: context.palette.textPrimary,
                         ),
                       ),
                       const SizedBox(height: 12),
                       Text(
                         state.message,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 16,
-                          color: Color(0xFF4F5665),
+                          color: context.palette.textSecondary,
                         ),
                         textAlign: TextAlign.center,
                       ),
@@ -387,7 +415,7 @@ class _HomePageState extends State<HomePage> {
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   colors: [
-                    const Color(0xFFF5F7FA),
+                    context.palette.background,
                     Colors.white.withOpacity(0.9),
                   ],
                   begin: Alignment.topCenter,
@@ -411,7 +439,7 @@ class _HomePageState extends State<HomePage> {
                           Container(
                             margin: const EdgeInsets.only(bottom: 20),
                             decoration: BoxDecoration(
-                              color: Colors.white,
+                              color: context.palette.surface,
                               borderRadius: BorderRadius.circular(16),
                               boxShadow: [
                                 BoxShadow(
@@ -453,7 +481,7 @@ class _HomePageState extends State<HomePage> {
                                   borderSide: BorderSide.none,
                                 ),
                                 filled: true,
-                                fillColor: Colors.white,
+                                fillColor: context.palette.surface,
                                 contentPadding: const EdgeInsets.symmetric(
                                   horizontal: 20,
                                   vertical: 16,
@@ -508,10 +536,10 @@ class _HomePageState extends State<HomePage> {
                                           : _selectedCategory,
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                         fontSize: 26,
                                         fontWeight: FontWeight.bold,
-                                        color: Color(0xFF2D3142),
+                                        color: context.palette.textPrimary,
                                         letterSpacing: 0.5,
                                       ),
                                     ),
@@ -520,7 +548,7 @@ class _HomePageState extends State<HomePage> {
                                       '${filteredProducts.length} items available',
                                       style: TextStyle(
                                         fontSize: 14,
-                                        color: Colors.grey[600],
+                                        color: context.palette.textSubtle,
                                       ),
                                     ),
                                   ],
@@ -570,7 +598,7 @@ class _HomePageState extends State<HomePage> {
                                     vertical: 8,
                                   ),
                                   decoration: BoxDecoration(
-                                    color: Colors.white,
+                                    color: context.palette.surface,
                                     borderRadius: BorderRadius.circular(12),
                                     boxShadow: [
                                       BoxShadow(
@@ -593,10 +621,10 @@ class _HomePageState extends State<HomePage> {
                                       const SizedBox(width: 6),
                                       Text(
                                         _sortLabels[_sortBy]!,
-                                        style: const TextStyle(
+                                        style: TextStyle(
                                           fontSize: 13,
                                           fontWeight: FontWeight.w600,
-                                          color: Color(0xFF2D3142),
+                                          color: context.palette.textPrimary,
                                         ),
                                       ),
                                     ],
@@ -630,7 +658,7 @@ class _HomePageState extends State<HomePage> {
                                       style: TextStyle(
                                         fontSize: 20,
                                         fontWeight: FontWeight.bold,
-                                        color: Colors.grey[600],
+                                        color: context.palette.textSubtle,
                                       ),
                                     ),
                                     const SizedBox(height: 8),
@@ -638,7 +666,7 @@ class _HomePageState extends State<HomePage> {
                                       'Try adjusting your search or filters',
                                       style: TextStyle(
                                         fontSize: 14,
-                                        color: Colors.grey[500],
+                                        color: context.palette.textHint,
                                       ),
                                     ),
                                   ],
@@ -677,7 +705,7 @@ class _HomePageState extends State<HomePage> {
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 colors: [
-                  const Color(0xFFF5F7FA),
+                  context.palette.background,
                   Colors.white.withOpacity(0.9),
                 ],
                 begin: Alignment.topCenter,
@@ -701,18 +729,21 @@ class _HomePageState extends State<HomePage> {
                     ),
                   ),
                   const SizedBox(height: 32),
-                  const Text(
+                  Text(
                     'Welcome!',
                     style: TextStyle(
                       fontSize: 28,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFF2D3142),
+                      color: context.palette.textPrimary,
                     ),
                   ),
                   const SizedBox(height: 12),
-                  const Text(
+                  Text(
                     'Discover amazing products',
-                    style: TextStyle(fontSize: 16, color: Color(0xFF4F5665)),
+                    style: TextStyle(
+                      fontSize: 16,
+                      color: context.palette.textSecondary,
+                    ),
                   ),
                   const SizedBox(height: 32),
                   ElevatedButton.icon(
@@ -786,7 +817,7 @@ class _ProductCardState extends State<_ProductCard>
           ],
         ),
         child: Material(
-          color: Colors.white,
+          color: context.palette.surface,
           borderRadius: BorderRadius.circular(24),
           child: InkWell(
             borderRadius: BorderRadius.circular(24),
@@ -807,8 +838,8 @@ class _ProductCardState extends State<_ProductCard>
                             decoration: BoxDecoration(
                               gradient: LinearGradient(
                                 colors: [
-                                  const Color(0xFFF5F7FA),
-                                  Colors.grey[100]!,
+                                  context.palette.background,
+                                  context.palette.surfaceAlt,
                                 ],
                                 begin: Alignment.topLeft,
                                 end: Alignment.bottomRight,
@@ -891,7 +922,7 @@ class _ProductCardState extends State<_ProductCard>
                                   child: Container(
                                     padding: const EdgeInsets.all(8),
                                     decoration: BoxDecoration(
-                                      color: Colors.white,
+                                      color: context.palette.surface,
                                       shape: BoxShape.circle,
                                       boxShadow: [
                                         BoxShadow(
@@ -908,7 +939,7 @@ class _ProductCardState extends State<_ProductCard>
                                       size: 20,
                                       color: isFavorite
                                           ? const Color(0xFFFF6584)
-                                          : const Color(0xFF9CA3AF),
+                                          : context.palette.iconMuted,
                                     ),
                                   ),
                                 );
@@ -929,11 +960,11 @@ class _ProductCardState extends State<_ProductCard>
                             widget.product.title,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontWeight: FontWeight.w600,
                               fontSize: 14,
                               height: 1.3,
-                              color: Color(0xFF2D3142),
+                              color: context.palette.textPrimary,
                             ),
                           ),
                           const SizedBox(height: 4),
@@ -947,10 +978,10 @@ class _ProductCardState extends State<_ProductCard>
                               const SizedBox(width: 2),
                               Text(
                                 widget.product.rating.toStringAsFixed(1),
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 11,
                                   fontWeight: FontWeight.w600,
-                                  color: Color(0xFF2D3142),
+                                  color: context.palette.textPrimary,
                                 ),
                               ),
                               const SizedBox(width: 4),
@@ -961,7 +992,7 @@ class _ProductCardState extends State<_ProductCard>
                                   overflow: TextOverflow.ellipsis,
                                   style: TextStyle(
                                     fontSize: 11,
-                                    color: Colors.grey[600],
+                                    color: context.palette.textSubtle,
                                   ),
                                 ),
                               ),
@@ -983,7 +1014,7 @@ class _ProductCardState extends State<_ProductCard>
                                           : 'Price',
                                       style: TextStyle(
                                         fontSize: 10,
-                                        color: Colors.grey[600],
+                                        color: context.palette.textSubtle,
                                         fontWeight: FontWeight.w500,
                                         decoration: widget.product.isOnSale
                                             ? TextDecoration.lineThrough
@@ -1158,7 +1189,7 @@ class _CategoryChip extends StatelessWidget {
           gradient: selected
               ? const LinearGradient(colors: [primary, Color(0xFF5B54E8)])
               : null,
-          color: selected ? null : Colors.white,
+          color: selected ? null : context.palette.surface,
           borderRadius: BorderRadius.circular(22),
           boxShadow: [
             BoxShadow(
@@ -1178,7 +1209,7 @@ class _CategoryChip extends StatelessWidget {
               style: TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.w600,
-                color: selected ? Colors.white : const Color(0xFF2D3142),
+                color: selected ? Colors.white : context.palette.textPrimary,
               ),
             ),
             const SizedBox(width: 6),
