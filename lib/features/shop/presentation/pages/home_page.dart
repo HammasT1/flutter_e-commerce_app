@@ -15,7 +15,8 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   final TextEditingController _searchController = TextEditingController();
   String _searchQuery = '';
-  String _selectedCategory = 'All';
+  static const _allCategories = 'All';
+  String _selectedCategory = _allCategories;
   String _sortBy = 'name'; // 'name', 'price_low', 'price_high'
 
   @override
@@ -24,26 +25,38 @@ class _HomePageState extends State<HomePage> {
     super.dispose();
   }
 
+  /// Unique categories from the loaded products, sorted A-Z.
+  List<String> _categoriesOf(List<Product> products) {
+    final categories = products.map((p) => p.category).toSet().toList()..sort();
+    return categories;
+  }
+
+  static const _sortLabels = {
+    'name': 'Name',
+    'price_low': 'Price: Low',
+    'price_high': 'Price: High',
+  };
+
   List<Product> _filterAndSortProducts(List<Product> products) {
     var filtered = products;
 
-    // Search filter
+    // Search filter: matches title, brand or category
     if (_searchQuery.isNotEmpty) {
+      final query = _searchQuery.toLowerCase();
       filtered = filtered
           .where(
-            (p) => p.title.toLowerCase().contains(_searchQuery.toLowerCase()),
+            (p) =>
+                p.title.toLowerCase().contains(query) ||
+                p.brand.toLowerCase().contains(query) ||
+                p.category.toLowerCase().contains(query),
           )
           .toList();
     }
 
-    // Category filter (basic - you can enhance this)
-    if (_selectedCategory != 'All') {
-      // For now, we'll filter by first word of title
+    // Category filter
+    if (_selectedCategory != _allCategories) {
       filtered = filtered
-          .where(
-            (p) =>
-                p.title.toLowerCase().contains(_selectedCategory.toLowerCase()),
-          )
+          .where((p) => p.category == _selectedCategory)
           .toList();
     }
 
@@ -362,6 +375,11 @@ class _HomePageState extends State<HomePage> {
               return const Center(child: Text("No products found."));
             }
 
+            final categories = _categoriesOf(state.products);
+            if (_selectedCategory != _allCategories &&
+                !categories.contains(_selectedCategory)) {
+              _selectedCategory = _allCategories;
+            }
             final filteredProducts = _filterAndSortProducts(state.products);
 
             return Container(
@@ -443,115 +461,112 @@ class _HomePageState extends State<HomePage> {
                             ),
                           ),
 
-                          // Filter and Sort Row
+                          // Category chips
+                          SizedBox(
+                            height: 44,
+                            child: ListView.separated(
+                              scrollDirection: Axis.horizontal,
+                              clipBehavior: Clip.none,
+                              itemCount: categories.length + 1,
+                              separatorBuilder: (_, _) =>
+                                  const SizedBox(width: 10),
+                              itemBuilder: (context, index) {
+                                final category = index == 0
+                                    ? _allCategories
+                                    : categories[index - 1];
+                                final count = index == 0
+                                    ? state.products.length
+                                    : state.products
+                                          .where((p) => p.category == category)
+                                          .length;
+                                return _CategoryChip(
+                                  label: category,
+                                  count: count,
+                                  icon: _categoryIcon(category),
+                                  selected: _selectedCategory == category,
+                                  onTap: () => setState(
+                                    () => _selectedCategory = category,
+                                  ),
+                                );
+                              },
+                            ),
+                          ),
+                          const SizedBox(height: 24),
+
+                          // Title + sort
                           Row(
+                            crossAxisAlignment: CrossAxisAlignment.end,
                             children: [
-                              // Category Filter
                               Expanded(
-                                child: Container(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 16,
-                                    vertical: 4,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color: Colors.white,
-                                    borderRadius: BorderRadius.circular(12),
-                                    boxShadow: [
-                                      BoxShadow(
-                                        color: const Color(
-                                          0xFF6C63FF,
-                                        ).withOpacity(0.1),
-                                        blurRadius: 10,
-                                        offset: const Offset(0, 4),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      _selectedCategory == _allCategories
+                                          ? 'Featured Products'
+                                          : _selectedCategory,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: const TextStyle(
+                                        fontSize: 26,
+                                        fontWeight: FontWeight.bold,
+                                        color: Color(0xFF2D3142),
+                                        letterSpacing: 0.5,
                                       ),
-                                    ],
-                                  ),
-                                  child: DropdownButtonHideUnderline(
-                                    child: DropdownButton<String>(
-                                      value: _selectedCategory,
-                                      isExpanded: true,
-                                      icon: const Icon(
-                                        Icons.keyboard_arrow_down_rounded,
-                                        color: Color(0xFF6C63FF),
-                                      ),
-                                      items:
-                                          [
-                                            'All',
-                                            'Laptop',
-                                            'Watch',
-                                            'Headphones',
-                                            'Camera',
-                                          ].map((category) {
-                                            return DropdownMenuItem(
-                                              value: category,
-                                              child: Padding(
-                                                padding:
-                                                    const EdgeInsets.symmetric(
-                                                      horizontal: 8,
-                                                    ),
-                                                child: Row(
-                                                  children: [
-                                                    Icon(
-                                                      Icons.category_outlined,
-                                                      size: 18,
-                                                      color:
-                                                          _selectedCategory ==
-                                                              category
-                                                          ? const Color(
-                                                              0xFF6C63FF,
-                                                            )
-                                                          : const Color(
-                                                              0xFF9CA3AF,
-                                                            ),
-                                                    ),
-                                                    const SizedBox(width: 8),
-                                                    Expanded(
-                                                      child: Text(
-                                                        category,
-                                                        maxLines: 1,
-                                                        overflow: TextOverflow
-                                                            .ellipsis,
-                                                        style: TextStyle(
-                                                          color:
-                                                              _selectedCategory ==
-                                                                  category
-                                                              ? const Color(
-                                                                  0xFF6C63FF,
-                                                                )
-                                                              : const Color(
-                                                                  0xFF2D3142,
-                                                                ),
-                                                          fontWeight:
-                                                              _selectedCategory ==
-                                                                  category
-                                                              ? FontWeight.bold
-                                                              : FontWeight
-                                                                    .normal,
-                                                        ),
-                                                      ),
-                                                    ),
-                                                  ],
-                                                ),
-                                              ),
-                                            );
-                                          }).toList(),
-                                      onChanged: (value) {
-                                        setState(() {
-                                          _selectedCategory = value!;
-                                        });
-                                      },
                                     ),
-                                  ),
+                                    const SizedBox(height: 4),
+                                    Text(
+                                      '${filteredProducts.length} items available',
+                                      style: TextStyle(
+                                        fontSize: 14,
+                                        color: Colors.grey[600],
+                                      ),
+                                    ),
+                                  ],
                                 ),
                               ),
                               const SizedBox(width: 12),
-
-                              // Sort By
-                              Expanded(
+                              PopupMenuButton<String>(
+                                tooltip: 'Sort products',
+                                initialValue: _sortBy,
+                                onSelected: (value) =>
+                                    setState(() => _sortBy = value),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                                itemBuilder: (context) => _sortLabels.entries
+                                    .map(
+                                      (e) => PopupMenuItem(
+                                        value: e.key,
+                                        child: Row(
+                                          children: [
+                                            Icon(
+                                              e.key == 'name'
+                                                  ? Icons.sort_by_alpha
+                                                  : e.key == 'price_low'
+                                                  ? Icons.arrow_upward
+                                                  : Icons.arrow_downward,
+                                              size: 18,
+                                              color: const Color(0xFF6C63FF),
+                                            ),
+                                            const SizedBox(width: 10),
+                                            Text(
+                                              e.value,
+                                              style: TextStyle(
+                                                fontWeight: _sortBy == e.key
+                                                    ? FontWeight.bold
+                                                    : FontWeight.normal,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    )
+                                    .toList(),
                                 child: Container(
                                   padding: const EdgeInsets.symmetric(
-                                    horizontal: 16,
-                                    vertical: 4,
+                                    horizontal: 12,
+                                    vertical: 8,
                                   ),
                                   decoration: BoxDecoration(
                                     color: Colors.white,
@@ -566,123 +581,28 @@ class _HomePageState extends State<HomePage> {
                                       ),
                                     ],
                                   ),
-                                  child: DropdownButtonHideUnderline(
-                                    child: DropdownButton<String>(
-                                      value: _sortBy,
-                                      isExpanded: true,
-                                      icon: const Icon(
-                                        Icons.keyboard_arrow_down_rounded,
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      const Icon(
+                                        Icons.swap_vert_rounded,
+                                        size: 18,
                                         color: Color(0xFF6C63FF),
                                       ),
-                                      items: [
-                                        DropdownMenuItem(
-                                          value: 'name',
-                                          child: Padding(
-                                            padding: const EdgeInsets.symmetric(
-                                              horizontal: 8,
-                                            ),
-                                            child: Row(
-                                              children: const [
-                                                Icon(
-                                                  Icons.sort_by_alpha,
-                                                  size: 18,
-                                                  color: Color(0xFF6C63FF),
-                                                ),
-                                                SizedBox(width: 8),
-                                                Expanded(
-                                                  child: Text(
-                                                    'Name',
-                                                    maxLines: 1,
-                                                    overflow:
-                                                        TextOverflow.ellipsis,
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                          ),
+                                      const SizedBox(width: 6),
+                                      Text(
+                                        _sortLabels[_sortBy]!,
+                                        style: const TextStyle(
+                                          fontSize: 13,
+                                          fontWeight: FontWeight.w600,
+                                          color: Color(0xFF2D3142),
                                         ),
-                                        DropdownMenuItem(
-                                          value: 'price_low',
-                                          child: Padding(
-                                            padding: const EdgeInsets.symmetric(
-                                              horizontal: 8,
-                                            ),
-                                            child: Row(
-                                              children: const [
-                                                Icon(
-                                                  Icons.arrow_upward,
-                                                  size: 18,
-                                                  color: Color(0xFF6C63FF),
-                                                ),
-                                                SizedBox(width: 8),
-                                                Expanded(
-                                                  child: Text(
-                                                    'Price: Low',
-                                                    maxLines: 1,
-                                                    overflow:
-                                                        TextOverflow.ellipsis,
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-                                        ),
-                                        DropdownMenuItem(
-                                          value: 'price_high',
-                                          child: Padding(
-                                            padding: const EdgeInsets.symmetric(
-                                              horizontal: 8,
-                                            ),
-                                            child: Row(
-                                              children: const [
-                                                Icon(
-                                                  Icons.arrow_downward,
-                                                  size: 18,
-                                                  color: Color(0xFF6C63FF),
-                                                ),
-                                                SizedBox(width: 8),
-                                                Expanded(
-                                                  child: Text(
-                                                    'Price: High',
-                                                    maxLines: 1,
-                                                    overflow:
-                                                        TextOverflow.ellipsis,
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-                                        ),
-                                      ],
-                                      onChanged: (value) {
-                                        setState(() {
-                                          _sortBy = value!;
-                                        });
-                                      },
-                                    ),
+                                      ),
+                                    ],
                                   ),
                                 ),
                               ),
                             ],
-                          ),
-                          const SizedBox(height: 20),
-
-                          const Text(
-                            'Featured Products',
-                            style: TextStyle(
-                              fontSize: 28,
-                              fontWeight: FontWeight.bold,
-                              color: Color(0xFF2D3142),
-                              letterSpacing: 0.5,
-                            ),
-                          ),
-                          const SizedBox(height: 8),
-                          Text(
-                            '${filteredProducts.length} items available',
-                            style: TextStyle(
-                              fontSize: 14,
-                              color: Colors.grey[600],
-                            ),
                           ),
                           const SizedBox(height: 20),
                         ],
@@ -1184,6 +1104,99 @@ class _ProductCardState extends State<_ProductCard>
               },
             ),
           ),
+        ),
+      ),
+    );
+  }
+}
+
+IconData _categoryIcon(String category) {
+  switch (category) {
+    case 'All':
+      return Icons.apps_rounded;
+    case 'Audio':
+      return Icons.headphones_rounded;
+    case 'Wearables':
+      return Icons.watch_rounded;
+    case 'Accessories':
+      return Icons.cable_rounded;
+    case 'Power':
+      return Icons.battery_charging_full_rounded;
+    default:
+      return Icons.category_outlined;
+  }
+}
+
+class _CategoryChip extends StatelessWidget {
+  final String label;
+  final int count;
+  final IconData icon;
+  final bool selected;
+  final VoidCallback onTap;
+
+  const _CategoryChip({
+    required this.label,
+    required this.count,
+    required this.icon,
+    required this.selected,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    const primary = Color(0xFF6C63FF);
+    return GestureDetector(
+      onTap: onTap,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 250),
+        curve: Curves.easeOut,
+        padding: const EdgeInsets.symmetric(horizontal: 14),
+        decoration: BoxDecoration(
+          gradient: selected
+              ? const LinearGradient(colors: [primary, Color(0xFF5B54E8)])
+              : null,
+          color: selected ? null : Colors.white,
+          borderRadius: BorderRadius.circular(22),
+          boxShadow: [
+            BoxShadow(
+              color: primary.withOpacity(selected ? 0.35 : 0.08),
+              blurRadius: selected ? 12 : 8,
+              offset: const Offset(0, 4),
+            ),
+          ],
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, size: 18, color: selected ? Colors.white : primary),
+            const SizedBox(width: 6),
+            Text(
+              label,
+              style: TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w600,
+                color: selected ? Colors.white : const Color(0xFF2D3142),
+              ),
+            ),
+            const SizedBox(width: 6),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+              decoration: BoxDecoration(
+                color: selected
+                    ? Colors.white.withOpacity(0.25)
+                    : primary.withOpacity(0.1),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Text(
+                '$count',
+                style: TextStyle(
+                  fontSize: 11,
+                  fontWeight: FontWeight.bold,
+                  color: selected ? Colors.white : primary,
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );
