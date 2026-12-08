@@ -8,6 +8,7 @@ import 'package:flutter_ecommerce_app/core/theme/app_palette.dart';
 import 'package:flutter_ecommerce_app/core/theme/theme_cubit.dart';
 import '../widgets/fly_to_cart.dart';
 import 'package:flutter_ecommerce_app/core/widgets/app_animation.dart';
+import 'package:flutter_ecommerce_app/core/widgets/gradient_text.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -232,16 +233,6 @@ class _HomePageState extends State<HomePage> {
         builder: (context, state) {
           if (state is ShopLoading) {
             return Container(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [
-                    context.palette.background,
-                    context.palette.surface.withOpacity(0.9),
-                  ],
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                ),
-              ),
               child: Center(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -281,16 +272,6 @@ class _HomePageState extends State<HomePage> {
 
           if (state is ShopError) {
             return Container(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [
-                    context.palette.background,
-                    context.palette.surface.withOpacity(0.9),
-                  ],
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                ),
-              ),
               child: Center(
                 child: Container(
                   margin: const EdgeInsets.all(32),
@@ -366,16 +347,6 @@ class _HomePageState extends State<HomePage> {
             final filteredProducts = _filterAndSortProducts(state.products);
 
             return Container(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [
-                    context.palette.background,
-                    context.palette.surface.withOpacity(0.9),
-                  ],
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                ),
-              ),
               child: CustomScrollView(
                 slivers: [
                   SliverPadding(
@@ -482,7 +453,7 @@ class _HomePageState extends State<HomePage> {
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Text(
+                                    GradientText(
                                       _selectedCategory == _allCategories
                                           ? 'Featured Products'
                                           : _selectedCategory,
@@ -653,16 +624,6 @@ class _HomePageState extends State<HomePage> {
 
           // This covers the ShopInitial state
           return Container(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                colors: [
-                  context.palette.background,
-                  context.palette.surface.withOpacity(0.9),
-                ],
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-              ),
-            ),
             child: Center(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,

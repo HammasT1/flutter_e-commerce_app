@@ -119,16 +119,6 @@ class FavoritesPage extends StatelessWidget {
         builder: (context, state) {
           if (state.favorites.isEmpty) {
             return Container(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [
-                    context.palette.background,
-                    context.palette.surface.withOpacity(0.9),
-                  ],
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                ),
-              ),
               child: Center(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -167,16 +157,6 @@ class FavoritesPage extends StatelessWidget {
           }
 
           return Container(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                colors: [
-                  context.palette.background,
-                  context.palette.surface.withOpacity(0.9),
-                ],
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-              ),
-            ),
             child: CustomScrollView(
               slivers: [
                 SliverPadding(

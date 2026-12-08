@@ -10,6 +10,7 @@ import 'package:flutter_ecommerce_app/main.dart';
 import 'package:flutter_ecommerce_app/features/shop/data/repositories/shop_repository_impl.dart';
 import 'package:flutter_ecommerce_app/features/shop/domain/usecases/get_products.dart';
 import 'package:flutter_ecommerce_app/features/shop/presentation/pages/home_page.dart';
+import 'package:flutter_ecommerce_app/core/widgets/aurora_background.dart';
 
 /// Creates a [ThemeCubit] backed by in-memory storage.
 Future<ThemeCubit> createThemeCubit([
@@ -56,6 +57,7 @@ Future<void> pumpApp(
           theme: AppTheme.build(Brightness.light, fontFamily: 'Roboto'),
           darkTheme: AppTheme.build(Brightness.dark, fontFamily: 'Roboto'),
           themeMode: mode,
+          builder: (context, child) => AuroraBackground(child: child!),
           home: page,
         ),
       ),

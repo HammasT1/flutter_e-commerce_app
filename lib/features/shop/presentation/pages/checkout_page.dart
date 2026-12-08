@@ -34,7 +34,6 @@ class _CheckoutPageState extends State<CheckoutPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: context.palette.background,
       appBar: AppBar(
         title: const Text(
           'Checkout',

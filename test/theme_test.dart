@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:flutter_ecommerce_app/core/theme/app_palette.dart';
 import 'package:flutter_ecommerce_app/core/theme/theme_cubit.dart';
+import 'package:flutter_ecommerce_app/core/widgets/aurora_background.dart';
 
 import 'helpers/pump_app.dart';
 import 'helpers/test_fonts.dart';
@@ -38,13 +39,16 @@ void main() {
 
     expect(currentBrightness(tester), Brightness.dark);
     expect(find.byTooltip('Light mode'), findsOneWidget);
-    final scaffold = tester.widget<Scaffold>(find.byType(Scaffold).first);
-    final bg =
-        scaffold.backgroundColor ??
-        Theme.of(
-          tester.element(find.byType(Scaffold).first),
-        ).scaffoldBackgroundColor;
-    expect(bg, AppPalette.dark.background);
+    // The aurora backdrop behind every screen paints the page background.
+    final backdrop = tester.widget<ColoredBox>(
+      find
+          .descendant(
+            of: find.byType(AuroraBackground),
+            matching: find.byType(ColoredBox),
+          )
+          .first,
+    );
+    expect(backdrop.color, AppPalette.dark.background);
 
     // A fresh cubit on the same storage, like the next app launch.
     final relaunched =

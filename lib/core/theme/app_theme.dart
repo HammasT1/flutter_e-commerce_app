@@ -28,7 +28,8 @@ class AppTheme {
         surface: palette.surface,
       ),
       extensions: [palette],
-      scaffoldBackgroundColor: palette.background,
+      // Screens are transparent: the aurora backdrop sits behind them.
+      scaffoldBackgroundColor: Colors.transparent,
       dividerColor: palette.border,
       pageTransitionsTheme: _pageTransitions(palette),
       appBarTheme: const AppBarTheme(
@@ -99,8 +100,8 @@ class AppTheme {
   static PageTransitionsTheme _pageTransitions(AppPalette palette) {
     final zoomThrough = SharedAxisPageTransitionsBuilder(
       transitionType: SharedAxisTransitionType.scaled,
-      // Matches the page background, so no white flash in dark mode.
-      fillColor: palette.background,
+      // Transparent so the aurora backdrop stays visible mid-transition.
+      fillColor: Colors.transparent,
     );
     return PageTransitionsTheme(
       builders: {

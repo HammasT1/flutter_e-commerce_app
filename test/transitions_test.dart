@@ -26,13 +26,16 @@ void main() {
       ('light', AppTheme.light, AppPalette.light),
       ('dark', AppTheme.dark, AppPalette.dark),
     ]) {
-      test('$name: Android uses zoom-through on the page background', () {
+      test('$name: Android uses zoom-through over the aurora backdrop', () {
         final builder =
             theme.pageTransitionsTheme.builders[TargetPlatform.android];
         expect(builder, isA<SharedAxisPageTransitionsBuilder>());
         builder as SharedAxisPageTransitionsBuilder;
         expect(builder.transitionType, SharedAxisTransitionType.scaled);
-        expect(builder.fillColor, palette.background);
+        // Transparent, so the aurora backdrop shows during transitions.
+        expect(builder.fillColor, Colors.transparent);
+        expect(theme.scaffoldBackgroundColor, Colors.transparent);
+        expect(palette.background, isNot(Colors.transparent));
       });
     }
 

@@ -53,7 +53,6 @@ class _ProductDetailsPageState extends State<ProductDetailsPage>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: context.palette.background,
       body: CustomScrollView(
         slivers: [
           // App Bar
@@ -71,7 +70,8 @@ class _ProductDetailsPageState extends State<ProductDetailsPage>
                       gradient: LinearGradient(
                         colors: [
                           AppColors.primary,
-                          AppColors.primary.withOpacity(0.8),
+                          AppColors.primary.withOpacity(0.85),
+                          AppColors.primaryEnd,
                         ],
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,

@@ -4,6 +4,7 @@ import 'package:flutter_ecommerce_app/features/shop/presentation/bloc/order_bloc
 import 'package:intl/intl.dart';
 import 'package:flutter_ecommerce_app/core/theme/app_palette.dart';
 import 'package:flutter_ecommerce_app/core/widgets/app_animation.dart';
+import 'package:flutter_ecommerce_app/core/widgets/gradient_text.dart';
 
 class OrderSuccessPage extends StatelessWidget {
   const OrderSuccessPage({super.key});
@@ -11,7 +12,6 @@ class OrderSuccessPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: context.palette.background,
       appBar: AppBar(
         title: const Text(
           'Order Confirmed',
@@ -49,7 +49,7 @@ class OrderSuccessPage extends StatelessWidget {
                 const SizedBox(height: 32),
 
                 // Success Message
-                Text(
+                GradientText(
                   'Order Placed Successfully!',
                   style: TextStyle(
                     fontSize: 28,
