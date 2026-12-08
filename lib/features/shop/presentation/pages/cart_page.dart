@@ -26,16 +26,16 @@ class CartPage extends StatelessWidget {
           decoration: BoxDecoration(
             gradient: LinearGradient(
               colors: [
-                const Color(0xFF6C63FF),
-                const Color(0xFF6C63FF).withOpacity(0.8),
-                const Color(0xFF5B54E8),
+                AppColors.primary,
+                AppColors.primary.withOpacity(0.8),
+                AppColors.primaryEnd,
               ],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
             boxShadow: [
               BoxShadow(
-                color: const Color(0xFF6C63FF).withOpacity(0.3),
+                color: AppColors.primary.withOpacity(0.3),
                 blurRadius: 20,
                 offset: const Offset(0, 8),
               ),
@@ -88,7 +88,7 @@ class CartPage extends StatelessWidget {
                               Navigator.pop(dialogContext);
                             },
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: const Color(0xFFFF6584),
+                              backgroundColor: AppColors.accent,
                             ),
                             child: const Text('Clear'),
                           ),
@@ -198,7 +198,7 @@ class _CartItemCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF6C63FF).withOpacity(0.1),
+            color: AppColors.primary.withOpacity(0.1),
             blurRadius: 20,
             offset: const Offset(0, 8),
           ),
@@ -268,7 +268,7 @@ class _CartItemCard extends StatelessWidget {
                         style: const TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
-                          color: Color(0xFF6C63FF),
+                          color: AppColors.primary,
                         ),
                       ),
                     ],
@@ -300,7 +300,7 @@ class _CartItemCard extends StatelessWidget {
                               child: const Icon(
                                 Icons.add_rounded,
                                 size: 20,
-                                color: Color(0xFF6C63FF),
+                                color: AppColors.primary,
                               ),
                             ),
                           ),
@@ -336,7 +336,7 @@ class _CartItemCard extends StatelessWidget {
                               child: const Icon(
                                 Icons.remove_rounded,
                                 size: 20,
-                                color: Color(0xFFFF6584),
+                                color: AppColors.accent,
                               ),
                             ),
                           ),
@@ -363,7 +363,7 @@ class _CartItemCard extends StatelessWidget {
                                 Text('Item removed from cart'),
                               ],
                             ),
-                            backgroundColor: const Color(0xFFFF6584),
+                            backgroundColor: AppColors.accent,
                             behavior: SnackBarBehavior.floating,
                             margin: const EdgeInsets.all(16),
                             shape: RoundedRectangleBorder(
@@ -376,13 +376,13 @@ class _CartItemCard extends StatelessWidget {
                       child: Container(
                         padding: const EdgeInsets.all(8),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFFF6584).withOpacity(0.1),
+                          color: AppColors.accent.withOpacity(0.1),
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: const Icon(
                           Icons.delete_outline_rounded,
                           size: 20,
-                          color: Color(0xFFFF6584),
+                          color: AppColors.accent,
                         ),
                       ),
                     ),
@@ -461,7 +461,7 @@ class _CartSummary extends StatelessWidget {
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
                     color: state.totalPrice > 100
-                        ? const Color(0xFF6C63FF)
+                        ? AppColors.primary
                         : context.palette.textPrimary,
                   ),
                 ),
@@ -487,7 +487,7 @@ class _CartSummary extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF6C63FF),
+                    color: AppColors.primary,
                   ),
                 ),
               ],
@@ -512,7 +512,7 @@ class _CartSummary extends StatelessWidget {
                   );
                 },
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF6C63FF),
+                  backgroundColor: AppColors.primary,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(16),
                   ),

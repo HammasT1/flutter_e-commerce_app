@@ -26,16 +26,16 @@ class FavoritesPage extends StatelessWidget {
           decoration: BoxDecoration(
             gradient: LinearGradient(
               colors: [
-                const Color(0xFFFF6584),
-                const Color(0xFFFF6584).withOpacity(0.8),
-                const Color(0xFFFF4569),
+                AppColors.accent,
+                AppColors.accent.withOpacity(0.8),
+                AppColors.accentDeep,
               ],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
             boxShadow: [
               BoxShadow(
-                color: const Color(0xFFFF6584).withOpacity(0.3),
+                color: AppColors.accent.withOpacity(0.3),
                 blurRadius: 20,
                 offset: const Offset(0, 8),
               ),
@@ -98,7 +98,7 @@ class FavoritesPage extends StatelessWidget {
                               Navigator.pop(dialogContext);
                             },
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: const Color(0xFFFF6584),
+                              backgroundColor: AppColors.accent,
                             ),
                             child: const Text('Clear'),
                           ),
@@ -154,7 +154,7 @@ class FavoritesPage extends StatelessWidget {
                       icon: const Icon(Icons.shopping_bag_rounded),
                       label: const Text('Browse Products'),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFFFF6584),
+                        backgroundColor: AppColors.accent,
                       ),
                     ),
                   ],
@@ -247,7 +247,7 @@ class _FavoriteProductCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(24),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFFFF6584).withOpacity(0.15),
+            color: AppColors.accent.withOpacity(0.15),
             blurRadius: 20,
             offset: const Offset(0, 8),
           ),
@@ -300,15 +300,15 @@ class _FavoriteProductCard extends StatelessWidget {
                                       child: Container(
                                         padding: const EdgeInsets.all(20),
                                         decoration: BoxDecoration(
-                                          color: const Color(
-                                            0xFFFF6584,
-                                          ).withOpacity(0.1),
+                                          color: AppColors.accent.withOpacity(
+                                            0.1,
+                                          ),
                                           shape: BoxShape.circle,
                                         ),
                                         child: const Icon(
                                           Icons.favorite,
                                           size: 40,
-                                          color: Color(0xFFFF6584),
+                                          color: AppColors.accent,
                                         ),
                                       ),
                                     ),
@@ -338,7 +338,7 @@ class _FavoriteProductCard extends StatelessWidget {
                                       Text('Removed from favorites'),
                                     ],
                                   ),
-                                  backgroundColor: const Color(0xFFFF6584),
+                                  backgroundColor: AppColors.accent,
                                   behavior: SnackBarBehavior.floating,
                                   margin: const EdgeInsets.all(16),
                                   shape: RoundedRectangleBorder(
@@ -364,7 +364,7 @@ class _FavoriteProductCard extends StatelessWidget {
                               child: const Icon(
                                 Icons.favorite,
                                 size: 20,
-                                color: Color(0xFFFF6584),
+                                color: AppColors.accent,
                               ),
                             ),
                           ),
@@ -416,7 +416,7 @@ class _FavoriteProductCard extends StatelessWidget {
                                       style: const TextStyle(
                                         fontSize: 18,
                                         fontWeight: FontWeight.bold,
-                                        color: Color(0xFFFF6584),
+                                        color: AppColors.accent,
                                       ),
                                     ),
                                   ),
@@ -428,16 +428,14 @@ class _FavoriteProductCard extends StatelessWidget {
                               decoration: BoxDecoration(
                                 gradient: const LinearGradient(
                                   colors: [
-                                    Color(0xFF6C63FF),
-                                    Color(0xFF5B54E8),
+                                    AppColors.primary,
+                                    AppColors.primaryEnd,
                                   ],
                                 ),
                                 borderRadius: BorderRadius.circular(12),
                                 boxShadow: [
                                   BoxShadow(
-                                    color: const Color(
-                                      0xFF6C63FF,
-                                    ).withOpacity(0.4),
+                                    color: AppColors.primary.withOpacity(0.4),
                                     blurRadius: 12,
                                     offset: const Offset(0, 4),
                                   ),
@@ -475,9 +473,7 @@ class _FavoriteProductCard extends StatelessWidget {
                                             ),
                                           ],
                                         ),
-                                        backgroundColor: const Color(
-                                          0xFF6C63FF,
-                                        ),
+                                        backgroundColor: AppColors.primary,
                                         behavior: SnackBarBehavior.floating,
                                         margin: const EdgeInsets.all(16),
                                         shape: RoundedRectangleBorder(

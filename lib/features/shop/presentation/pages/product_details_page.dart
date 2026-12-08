@@ -70,8 +70,8 @@ class _ProductDetailsPageState extends State<ProductDetailsPage>
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
                         colors: [
-                          const Color(0xFF6C63FF),
-                          const Color(0xFF6C63FF).withOpacity(0.8),
+                          AppColors.primary,
+                          AppColors.primary.withOpacity(0.8),
                         ],
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
@@ -122,7 +122,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage>
                 ],
               ),
               child: IconButton(
-                icon: const Icon(Icons.arrow_back, color: Color(0xFF6C63FF)),
+                icon: const Icon(Icons.arrow_back, color: AppColors.primary),
                 onPressed: () => Navigator.pop(context),
               ),
             ),
@@ -149,8 +149,8 @@ class _ProductDetailsPageState extends State<ProductDetailsPage>
                       icon: Icon(
                         isFavorite ? Icons.favorite : Icons.favorite_border,
                         color: isFavorite
-                            ? const Color(0xFFFF6584)
-                            : const Color(0xFF6C63FF),
+                            ? AppColors.accent
+                            : AppColors.primary,
                       ),
                       onPressed: () {
                         context.read<FavoritesBloc>().add(
@@ -174,7 +174,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage>
                     ),
                   ],
                 ),
-                child: const CartIconButton(iconColor: Color(0xFF6C63FF)),
+                child: const CartIconButton(iconColor: AppColors.primary),
               ),
             ],
           ),
@@ -198,7 +198,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage>
                         borderRadius: BorderRadius.circular(24),
                         boxShadow: [
                           BoxShadow(
-                            color: const Color(0xFF6C63FF).withOpacity(0.1),
+                            color: AppColors.primary.withOpacity(0.1),
                             blurRadius: 20,
                             offset: const Offset(0, 8),
                           ),
@@ -216,7 +216,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage>
                                     fontSize: 13,
                                     fontWeight: FontWeight.w700,
                                     letterSpacing: 1.2,
-                                    color: Color(0xFF6C63FF),
+                                    color: AppColors.primary,
                                   ),
                                 ),
                               const Spacer(),
@@ -226,9 +226,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage>
                                   vertical: 4,
                                 ),
                                 decoration: BoxDecoration(
-                                  color: const Color(
-                                    0xFF6C63FF,
-                                  ).withOpacity(0.1),
+                                  color: AppColors.primary.withOpacity(0.1),
                                   borderRadius: BorderRadius.circular(20),
                                 ),
                                 child: Text(
@@ -236,7 +234,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage>
                                   style: const TextStyle(
                                     fontSize: 12,
                                     fontWeight: FontWeight.w600,
-                                    color: Color(0xFF6C63FF),
+                                    color: AppColors.primary,
                                   ),
                                 ),
                               ),
@@ -270,8 +268,8 @@ class _ProductDetailsPageState extends State<ProductDetailsPage>
                                 decoration: BoxDecoration(
                                   gradient: const LinearGradient(
                                     colors: [
-                                      Color(0xFF6C63FF),
-                                      Color(0xFF5B54E8),
+                                      AppColors.primary,
+                                      AppColors.primaryEnd,
                                     ],
                                   ),
                                   borderRadius: BorderRadius.circular(12),
@@ -300,9 +298,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage>
                                     vertical: 4,
                                   ),
                                   decoration: BoxDecoration(
-                                    color: const Color(
-                                      0xFFFF6584,
-                                    ).withOpacity(0.12),
+                                    color: AppColors.accent.withOpacity(0.12),
                                     borderRadius: BorderRadius.circular(8),
                                   ),
                                   child: Text(
@@ -310,7 +306,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage>
                                     style: const TextStyle(
                                       fontSize: 13,
                                       fontWeight: FontWeight.bold,
-                                      color: Color(0xFFFF6584),
+                                      color: AppColors.accent,
                                     ),
                                   ),
                                 ),
@@ -332,7 +328,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage>
                         borderRadius: BorderRadius.circular(24),
                         boxShadow: [
                           BoxShadow(
-                            color: const Color(0xFF6C63FF).withOpacity(0.1),
+                            color: AppColors.primary.withOpacity(0.1),
                             blurRadius: 20,
                             offset: const Offset(0, 8),
                           ),
@@ -346,14 +342,12 @@ class _ProductDetailsPageState extends State<ProductDetailsPage>
                               Container(
                                 padding: const EdgeInsets.all(8),
                                 decoration: BoxDecoration(
-                                  color: const Color(
-                                    0xFF6C63FF,
-                                  ).withOpacity(0.1),
+                                  color: AppColors.primary.withOpacity(0.1),
                                   borderRadius: BorderRadius.circular(12),
                                 ),
                                 child: const Icon(
                                   Icons.description_outlined,
-                                  color: Color(0xFF6C63FF),
+                                  color: AppColors.primary,
                                   size: 24,
                                 ),
                               ),
@@ -396,7 +390,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage>
                         borderRadius: BorderRadius.circular(24),
                         boxShadow: [
                           BoxShadow(
-                            color: const Color(0xFF6C63FF).withOpacity(0.1),
+                            color: AppColors.primary.withOpacity(0.1),
                             blurRadius: 20,
                             offset: const Offset(0, 8),
                           ),
@@ -489,7 +483,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage>
                             ),
                           ],
                         ),
-                        backgroundColor: const Color(0xFF6C63FF),
+                        backgroundColor: AppColors.primary,
                         behavior: SnackBarBehavior.floating,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12),
@@ -500,7 +494,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage>
                     );
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF6C63FF),
+                    backgroundColor: AppColors.primary,
                     foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(vertical: 18),
                     shape: RoundedRectangleBorder(
@@ -550,7 +544,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage>
           } else {
             icon = Icons.star_outline_rounded;
           }
-          return Icon(icon, size: 20, color: const Color(0xFFFFB800));
+          return Icon(icon, size: 20, color: AppColors.star);
         }),
         const SizedBox(width: 8),
         Text(
@@ -581,10 +575,10 @@ class _ProductDetailsPageState extends State<ProductDetailsPage>
         Container(
           padding: const EdgeInsets.all(10),
           decoration: BoxDecoration(
-            color: const Color(0xFF6C63FF).withOpacity(0.1),
+            color: AppColors.primary.withOpacity(0.1),
             borderRadius: BorderRadius.circular(12),
           ),
-          child: Icon(icon, color: const Color(0xFF6C63FF), size: 24),
+          child: Icon(icon, color: AppColors.primary, size: 24),
         ),
         const SizedBox(width: 16),
         Expanded(

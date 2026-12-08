@@ -1,14 +1,32 @@
 import 'package:flutter/material.dart';
 
-/// Brand colors. These stay the same in light and dark mode.
+/// Brand colors ("Midnight Aurora"). These stay the same in light and
+/// dark mode.
 class AppColors {
   AppColors._();
 
-  static const primary = Color(0xFF6C63FF);
-  static const primaryDark = Color(0xFF5B54E8);
-  static const accent = Color(0xFFFF6584);
+  /// Violet. Main brand color: buttons, icons, links.
+  static const primary = Color(0xFF7C3AED);
+
+  /// Cyan. Where brand gradients end (violet -> cyan).
+  static const primaryEnd = Color(0xFF06B6D4);
+
+  /// Glowing pink. Favorites, badges, sale tags.
+  static const accent = Color(0xFFF472B6);
+
+  /// Deeper pink, where pink gradients end.
+  static const accentDeep = Color(0xFFDB2777);
+
   static const success = Color(0xFF10B981);
-  static const star = Color(0xFFFFB800);
+  static const successDeep = Color(0xFF059669);
+  static const star = Color(0xFFFBBF24);
+
+  /// The signature violet -> cyan gradient.
+  static const brandGradient = LinearGradient(
+    colors: [primary, primaryEnd],
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+  );
 }
 
 /// Colors that change between light and dark mode.
@@ -55,29 +73,30 @@ class AppPalette extends ThemeExtension<AppPalette> {
     required this.iconMuted,
   });
 
-  /// Matches the app's original colors exactly.
+  /// Soft lavender-white.
   static const light = AppPalette(
-    background: Color(0xFFF5F7FA),
+    background: Color(0xFFF6F5FF),
     surface: Colors.white,
-    surfaceAlt: Color(0xFFF5F5F5),
-    border: Color(0xFFEEEEEE),
-    textPrimary: Color(0xFF2D3142),
-    textSecondary: Color(0xFF4F5665),
-    textSubtle: Color(0xFF757575),
-    textHint: Color(0xFF9E9E9E),
-    iconMuted: Color(0xFF9CA3AF),
+    surfaceAlt: Color(0xFFF0EDFF),
+    border: Color(0xFFE6E1FA),
+    textPrimary: Color(0xFF1E1B4B),
+    textSecondary: Color(0xFF4C4A6B),
+    textSubtle: Color(0xFF6B6890),
+    textHint: Color(0xFF9A97B8),
+    iconMuted: Color(0xFFA5A2C4),
   );
 
+  /// Deep indigo night.
   static const dark = AppPalette(
-    background: Color(0xFF0F0F17),
-    surface: Color(0xFF1C1C28),
-    surfaceAlt: Color(0xFF262635),
-    border: Color(0xFF2E2E3E),
-    textPrimary: Color(0xFFF2F2F7),
-    textSecondary: Color(0xFFC4C6D0),
-    textSubtle: Color(0xFFA3A6B4),
-    textHint: Color(0xFF8A8D9B),
-    iconMuted: Color(0xFF8A8D9B),
+    background: Color(0xFF0B0B1E),
+    surface: Color(0xFF15152E),
+    surfaceAlt: Color(0xFF1D1D3D),
+    border: Color(0xFF2A2A50),
+    textPrimary: Color(0xFFF5F3FF),
+    textSecondary: Color(0xFFC9C5E8),
+    textSubtle: Color(0xFFA19DC7),
+    textHint: Color(0xFF7F7BA6),
+    iconMuted: Color(0xFF7F7BA6),
   );
 
   @override

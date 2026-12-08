@@ -119,16 +119,16 @@ class _HomePageState extends State<HomePage> {
           decoration: BoxDecoration(
             gradient: LinearGradient(
               colors: [
-                const Color(0xFF6C63FF),
-                const Color(0xFF6C63FF).withOpacity(0.8),
-                const Color(0xFF5B54E8),
+                AppColors.primary,
+                AppColors.primary.withOpacity(0.8),
+                AppColors.primaryEnd,
               ],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
             boxShadow: [
               BoxShadow(
-                color: const Color(0xFF6C63FF).withOpacity(0.3),
+                color: AppColors.primary.withOpacity(0.3),
                 blurRadius: 20,
                 offset: const Offset(0, 8),
               ),
@@ -187,11 +187,11 @@ class _HomePageState extends State<HomePage> {
                         child: Container(
                           padding: const EdgeInsets.all(4),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFFF6584),
+                            color: AppColors.accent,
                             shape: BoxShape.circle,
                             boxShadow: [
                               BoxShadow(
-                                color: const Color(0xFFFF6584).withOpacity(0.5),
+                                color: AppColors.accent.withOpacity(0.5),
                                 blurRadius: 4,
                                 offset: const Offset(0, 2),
                               ),
@@ -253,14 +253,14 @@ class _HomePageState extends State<HomePage> {
                         borderRadius: BorderRadius.circular(20),
                         boxShadow: [
                           BoxShadow(
-                            color: const Color(0xFF6C63FF).withOpacity(0.2),
+                            color: AppColors.primary.withOpacity(0.2),
                             blurRadius: 30,
                             offset: const Offset(0, 10),
                           ),
                         ],
                       ),
                       child: const CircularProgressIndicator(
-                        color: Color(0xFF6C63FF),
+                        color: AppColors.primary,
                         strokeWidth: 4,
                       ),
                     ),
@@ -397,9 +397,7 @@ class _HomePageState extends State<HomePage> {
                               borderRadius: BorderRadius.circular(16),
                               boxShadow: [
                                 BoxShadow(
-                                  color: const Color(
-                                    0xFF6C63FF,
-                                  ).withOpacity(0.1),
+                                  color: AppColors.primary.withOpacity(0.1),
                                   blurRadius: 20,
                                   offset: const Offset(0, 8),
                                 ),
@@ -416,7 +414,7 @@ class _HomePageState extends State<HomePage> {
                                 hintText: 'Search products...',
                                 prefixIcon: const Icon(
                                   Icons.search_rounded,
-                                  color: Color(0xFF6C63FF),
+                                  color: AppColors.primary,
                                   size: 24,
                                 ),
                                 suffixIcon: _searchQuery.isNotEmpty
@@ -530,7 +528,7 @@ class _HomePageState extends State<HomePage> {
                                                   ? Icons.arrow_upward
                                                   : Icons.arrow_downward,
                                               size: 18,
-                                              color: const Color(0xFF6C63FF),
+                                              color: AppColors.primary,
                                             ),
                                             const SizedBox(width: 10),
                                             Text(
@@ -556,9 +554,9 @@ class _HomePageState extends State<HomePage> {
                                     borderRadius: BorderRadius.circular(12),
                                     boxShadow: [
                                       BoxShadow(
-                                        color: const Color(
-                                          0xFF6C63FF,
-                                        ).withOpacity(0.1),
+                                        color: AppColors.primary.withOpacity(
+                                          0.1,
+                                        ),
                                         blurRadius: 10,
                                         offset: const Offset(0, 4),
                                       ),
@@ -570,7 +568,7 @@ class _HomePageState extends State<HomePage> {
                                       const Icon(
                                         Icons.swap_vert_rounded,
                                         size: 18,
-                                        color: Color(0xFF6C63FF),
+                                        color: AppColors.primary,
                                       ),
                                       const SizedBox(width: 6),
                                       Text(
@@ -672,13 +670,13 @@ class _HomePageState extends State<HomePage> {
                   Container(
                     padding: const EdgeInsets.all(24),
                     decoration: BoxDecoration(
-                      color: const Color(0xFF6C63FF).withOpacity(0.1),
+                      color: AppColors.primary.withOpacity(0.1),
                       shape: BoxShape.circle,
                     ),
                     child: const Icon(
                       Icons.shopping_bag_outlined,
                       size: 80,
-                      color: Color(0xFF6C63FF),
+                      color: AppColors.primary,
                     ),
                   ),
                   const SizedBox(height: 32),
@@ -766,7 +764,7 @@ class _ProductCardState extends State<_ProductCard>
           borderRadius: BorderRadius.circular(24),
           boxShadow: [
             BoxShadow(
-              color: const Color(0xFF6C63FF).withOpacity(0.15),
+              color: AppColors.primary.withOpacity(0.15),
               blurRadius: 20,
               offset: const Offset(0, 8),
             ),
@@ -821,15 +819,14 @@ class _ProductCardState extends State<_ProductCard>
                                         child: Container(
                                           padding: const EdgeInsets.all(20),
                                           decoration: BoxDecoration(
-                                            color: const Color(
-                                              0xFF6C63FF,
-                                            ).withOpacity(0.1),
+                                            color: AppColors.primary
+                                                .withOpacity(0.1),
                                             shape: BoxShape.circle,
                                           ),
                                           child: const Icon(
                                             Icons.shopping_bag_outlined,
                                             size: 40,
-                                            color: Color(0xFF6C63FF),
+                                            color: AppColors.primary,
                                           ),
                                         ),
                                       ),
@@ -848,7 +845,7 @@ class _ProductCardState extends State<_ProductCard>
                                   vertical: 4,
                                 ),
                                 decoration: BoxDecoration(
-                                  color: const Color(0xFFFF6584),
+                                  color: AppColors.accent,
                                   borderRadius: BorderRadius.circular(8),
                                 ),
                                 child: Text(
@@ -895,7 +892,7 @@ class _ProductCardState extends State<_ProductCard>
                                           : Icons.favorite_border,
                                       size: 20,
                                       color: isFavorite
-                                          ? const Color(0xFFFF6584)
+                                          ? AppColors.accent
                                           : context.palette.iconMuted,
                                     ),
                                   ),
@@ -930,7 +927,7 @@ class _ProductCardState extends State<_ProductCard>
                               const Icon(
                                 Icons.star_rounded,
                                 size: 14,
-                                color: Color(0xFFFFB800),
+                                color: AppColors.star,
                               ),
                               const SizedBox(width: 2),
                               Text(
@@ -987,7 +984,7 @@ class _ProductCardState extends State<_ProductCard>
                                         style: const TextStyle(
                                           fontSize: 18,
                                           fontWeight: FontWeight.bold,
-                                          color: Color(0xFF6C63FF),
+                                          color: AppColors.primary,
                                         ),
                                       ),
                                     ),
@@ -999,16 +996,14 @@ class _ProductCardState extends State<_ProductCard>
                                 decoration: BoxDecoration(
                                   gradient: const LinearGradient(
                                     colors: [
-                                      Color(0xFF6C63FF),
-                                      Color(0xFF5B54E8),
+                                      AppColors.primary,
+                                      AppColors.primaryEnd,
                                     ],
                                   ),
                                   borderRadius: BorderRadius.circular(12),
                                   boxShadow: [
                                     BoxShadow(
-                                      color: const Color(
-                                        0xFF6C63FF,
-                                      ).withOpacity(0.4),
+                                      color: AppColors.primary.withOpacity(0.4),
                                       blurRadius: 12,
                                       offset: const Offset(0, 4),
                                     ),
@@ -1054,9 +1049,7 @@ class _ProductCardState extends State<_ProductCard>
                                               ),
                                             ],
                                           ),
-                                          backgroundColor: const Color(
-                                            0xFF6C63FF,
-                                          ),
+                                          backgroundColor: AppColors.primary,
                                           behavior: SnackBarBehavior.floating,
                                           margin: const EdgeInsets.all(16),
                                           shape: RoundedRectangleBorder(
@@ -1138,7 +1131,7 @@ class _CategoryChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const primary = Color(0xFF6C63FF);
+    const primary = AppColors.primary;
     return GestureDetector(
       onTap: onTap,
       child: AnimatedContainer(
@@ -1147,7 +1140,7 @@ class _CategoryChip extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 14),
         decoration: BoxDecoration(
           gradient: selected
-              ? const LinearGradient(colors: [primary, Color(0xFF5B54E8)])
+              ? const LinearGradient(colors: [primary, AppColors.primaryEnd])
               : null,
           color: selected ? null : context.palette.surface,
           borderRadius: BorderRadius.circular(22),

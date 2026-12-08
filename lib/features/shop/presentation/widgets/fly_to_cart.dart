@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -26,17 +28,46 @@ class CartIconButtonState extends State<CartIconButton>
 
   final _iconKey = GlobalKey();
 
+  /// Items that are still flying here. The badge leaves them out until they
+  /// land, so the number goes up at the moment of impact.
+  int _inFlight = 0;
+
   late final AnimationController _bounce = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 600),
+    duration: const Duration(milliseconds: 650),
   );
 
-  // Quick squash-and-stretch: grow, undershoot, settle.
+  // Squash-and-stretch: dip on impact, overshoot, settle with a wobble.
   late final Animation<double> _scale = TweenSequence<double>([
-    TweenSequenceItem(tween: Tween(begin: 1.0, end: 1.35), weight: 25),
-    TweenSequenceItem(tween: Tween(begin: 1.35, end: 0.9), weight: 25),
-    TweenSequenceItem(tween: Tween(begin: 0.9, end: 1.1), weight: 25),
-    TweenSequenceItem(tween: Tween(begin: 1.1, end: 1.0), weight: 25),
+    TweenSequenceItem(
+      tween: Tween(
+        begin: 1.0,
+        end: 0.82,
+      ).chain(CurveTween(curve: Curves.easeOut)),
+      weight: 15,
+    ),
+    TweenSequenceItem(
+      tween: Tween(
+        begin: 0.82,
+        end: 1.28,
+      ).chain(CurveTween(curve: Curves.easeOut)),
+      weight: 25,
+    ),
+    TweenSequenceItem(
+      tween: Tween(
+        begin: 1.28,
+        end: 1.0,
+      ).chain(CurveTween(curve: Curves.elasticOut)),
+      weight: 60,
+    ),
+  ]).animate(_bounce);
+
+  // A small shake to the side while it bounces.
+  late final Animation<double> _tilt = TweenSequence<double>([
+    TweenSequenceItem(tween: Tween(begin: 0.0, end: -0.18), weight: 20),
+    TweenSequenceItem(tween: Tween(begin: -0.18, end: 0.12), weight: 25),
+    TweenSequenceItem(tween: Tween(begin: 0.12, end: -0.05), weight: 25),
+    TweenSequenceItem(tween: Tween(begin: -0.05, end: 0.0), weight: 30),
   ]).animate(CurvedAnimation(parent: _bounce, curve: Curves.easeOut));
 
   /// The cart icon on the screen the user is looking at, if any.
@@ -60,6 +91,16 @@ class CartIconButtonState extends State<CartIconButton>
     if (mounted) _bounce.forward(from: 0);
   }
 
+  void _startFlight() {
+    if (mounted) setState(() => _inFlight++);
+  }
+
+  void _land() {
+    if (!mounted) return;
+    setState(() => _inFlight = math.max(0, _inFlight - 1));
+    bounce();
+  }
+
   @override
   void initState() {
     super.initState();
@@ -78,7 +119,7 @@ class CartIconButtonState extends State<CartIconButton>
     return BlocBuilder<CartBloc, CartState>(
       buildWhen: (a, b) => a.totalItems != b.totalItems,
       builder: (context, cartState) {
-        final count = cartState.totalItems;
+        final count = math.max(0, cartState.totalItems - _inFlight);
         return Stack(
           clipBehavior: Clip.none,
           children: [
@@ -87,8 +128,12 @@ class CartIconButtonState extends State<CartIconButton>
               onPressed: () => Navigator.of(
                 context,
               ).push(MaterialPageRoute(builder: (_) => const CartPage())),
-              icon: ScaleTransition(
-                scale: _scale,
+              icon: AnimatedBuilder(
+                animation: _bounce,
+                builder: (_, child) => Transform.rotate(
+                  angle: _tilt.value,
+                  child: Transform.scale(scale: _scale.value, child: child),
+                ),
                 child: Icon(
                   Icons.shopping_cart_outlined,
                   key: _iconKey,
@@ -106,7 +151,7 @@ class CartIconButtonState extends State<CartIconButton>
                     scale: _scale,
                     // Pops the number in whenever it changes.
                     child: AnimatedSwitcher(
-                      duration: const Duration(milliseconds: 250),
+                      duration: const Duration(milliseconds: 350),
                       transitionBuilder: (child, animation) => ScaleTransition(
                         scale: CurvedAnimation(
                           parent: animation,
@@ -125,6 +170,13 @@ class CartIconButtonState extends State<CartIconButton>
                           color: AppColors.accent,
                           shape: BoxShape.circle,
                           border: Border.all(color: Colors.white, width: 1.5),
+                          boxShadow: [
+                            BoxShadow(
+                              color: AppColors.accent.withValues(alpha: 0.5),
+                              blurRadius: 6,
+                              offset: const Offset(0, 2),
+                            ),
+                          ],
                         ),
                         child: Text(
                           count > 99 ? '99+' : '$count',
@@ -149,7 +201,8 @@ class CartIconButtonState extends State<CartIconButton>
 }
 
 /// Flies a round thumbnail of [image] from the widget at [source] to the cart
-/// icon on the current screen, then bounces the icon.
+/// icon on the current screen. The icon bounces and the badge counts up the
+/// moment it lands.
 ///
 /// If there is no cart icon on screen, or the user turned off animations in
 /// their phone's accessibility settings, it only bounces the icon (if any).
@@ -168,19 +221,33 @@ void flyToCart(BuildContext source, String image) {
 
   final from = box.localToGlobal(Offset.zero) & box.size;
   final overlay = Overlay.of(source, rootOverlay: true);
+  target._startFlight();
+
   late final OverlayEntry entry;
+  var landed = false;
   entry = OverlayEntry(
     builder: (_) => _FlyingThumbnail(
       image: image,
       from: from,
       to: to,
       onLanded: () {
+        landed = true;
+        target._land();
+      },
+      onDone: () {
+        if (!landed) target._land();
         entry.remove();
-        target.bounce();
       },
     ),
   );
   overlay.insert(entry);
+}
+
+/// Timeline of one flight, as fractions of [_FlyingThumbnailState._total].
+class _Timeline {
+  static const liftEnd = 0.17; // pops off the product
+  static const landAt = 0.80; // reaches the cart icon
+  static const rippleStart = 0.76; // impact ripple overlaps the landing
 }
 
 class _FlyingThumbnail extends StatefulWidget {
@@ -188,12 +255,14 @@ class _FlyingThumbnail extends StatefulWidget {
   final Rect from;
   final Rect to;
   final VoidCallback onLanded;
+  final VoidCallback onDone;
 
   const _FlyingThumbnail({
     required this.image,
     required this.from,
     required this.to,
     required this.onLanded,
+    required this.onDone,
   });
 
   @override
@@ -202,15 +271,47 @@ class _FlyingThumbnail extends StatefulWidget {
 
 class _FlyingThumbnailState extends State<_FlyingThumbnail>
     with SingleTickerProviderStateMixin {
+  static const _total = Duration(milliseconds: 1150);
+
+  /// Thumbnail diameter at full size. It is drawn once at this size and only
+  /// scaled after that, which keeps every frame cheap.
+  late final double _diameter = widget.from.shortestSide.clamp(56.0, 110.0);
+
   late final AnimationController _controller = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 750),
-  )..forward().whenComplete(widget.onLanded);
-
-  late final Animation<double> _t = CurvedAnimation(
-    parent: _controller,
-    curve: Curves.easeInOutCubic,
+    duration: _total,
   );
+
+  bool _landed = false;
+
+  late final Offset _start = widget.from.center;
+  late final Offset _end = widget.to.center;
+
+  // Cubic path: thrown up and toward the cart, then dropping in from above.
+  late final double _rise = ((_end - _start).distance * 0.28).clamp(
+    70.0,
+    170.0,
+  );
+  late final Offset _c1 = Offset(
+    _start.dx + (_end.dx - _start.dx) * 0.15,
+    _start.dy - _rise,
+  );
+  late final Offset _c2 = Offset(_end.dx, _end.dy - 90);
+
+  @override
+  void initState() {
+    super.initState();
+    _controller
+      ..addListener(_checkLanding)
+      ..forward().whenComplete(widget.onDone);
+  }
+
+  void _checkLanding() {
+    if (!_landed && _controller.value >= _Timeline.landAt) {
+      _landed = true;
+      widget.onLanded();
+    }
+  }
 
   @override
   void dispose() {
@@ -218,73 +319,178 @@ class _FlyingThumbnailState extends State<_FlyingThumbnail>
     super.dispose();
   }
 
-  /// Point on a curved path that arcs up above both ends.
-  Offset _pointOnArc(double t) {
-    final start = widget.from.center;
-    final end = widget.to.center;
-    final control = Offset(
-      start.dx + (end.dx - start.dx) * 0.3,
-      (start.dy < end.dy ? start.dy : end.dy) - 120,
-    );
+  Offset _bezier(double t) {
     final u = 1 - t;
-    return start * (u * u) + control * (2 * u * t) + end * (t * t);
+    return _start * (u * u * u) +
+        _c1 * (3 * u * u * t) +
+        _c2 * (3 * u * t * t) +
+        _end * (t * t * t);
+  }
+
+  Offset _velocity(double t) {
+    final u = 1 - t;
+    return (_c1 - _start) * (3 * u * u) +
+        (_c2 - _c1) * (6 * u * t) +
+        (_end - _c2) * (3 * t * t);
+  }
+
+  /// Progress along the path: starts with some speed from the throw,
+  /// then accelerates like it is falling into the cart.
+  static const _flightCurve = Cubic(0.33, 0.1, 0.72, 0.6);
+
+  /// Where the thumbnail is and how big, at [v] (0..1 of the whole timeline).
+  ({Offset center, double scale, double angle, double opacity}) _frame(
+    double v,
+  ) {
+    if (v <= _Timeline.liftEnd) {
+      // Lift: springs up off the product and rises a little.
+      final t = v / _Timeline.liftEnd;
+      final pop = Curves.easeOutBack.transform(t);
+      return (
+        center: _start - Offset(0, 14 * Curves.easeOut.transform(t)),
+        scale: 0.55 + 0.55 * pop, // 0.55 -> ~1.1
+        angle: 0,
+        opacity: Curves.easeOut.transform(t.clamp(0, 1)),
+      );
+    }
+    final t = ((v - _Timeline.liftEnd) / (_Timeline.landAt - _Timeline.liftEnd))
+        .clamp(0.0, 1.0);
+    final p = _flightCurve.transform(t);
+    final lifted = Offset(0, -14 * (1 - p));
+    // Stays big early, shrinks fast near the cart.
+    final shrink = Curves.easeInCubic.transform(t);
+    final endScale = 20 / _diameter;
+    final scale = 1.1 + (endScale - 1.1) * shrink;
+    // Tilt with the direction of travel, straightening as it lands.
+    final vel = _velocity(p);
+    final angle = (vel.dx / (vel.distance + 1)) * 0.35 * (1 - t);
+    return (
+      center: _bezier(p) + lifted,
+      scale: scale,
+      angle: angle,
+      opacity: t < 0.88 ? 1.0 : 1 - (t - 0.88) / 0.12,
+    );
+  }
+
+  Widget _place(
+    Widget child,
+    Offset center,
+    double scale,
+    double angle,
+    double opacity,
+  ) {
+    return Positioned(
+      left: center.dx - _diameter / 2,
+      top: center.dy - _diameter / 2,
+      width: _diameter,
+      height: _diameter,
+      child: Opacity(
+        opacity: opacity.clamp(0.0, 1.0),
+        child: Transform.rotate(
+          angle: angle,
+          child: Transform.scale(scale: scale, child: child),
+        ),
+      ),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
-    final startSize = widget.from.shortestSide.clamp(40.0, 120.0);
-    const endSize = 18.0;
+    // Built once; every frame only moves, scales and fades it.
+    final thumbnail = RepaintBoundary(
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          border: Border.all(color: Colors.white, width: 3),
+          boxShadow: [
+            BoxShadow(
+              color: AppColors.primary.withValues(alpha: 0.35),
+              blurRadius: 18,
+              offset: const Offset(0, 8),
+            ),
+          ],
+        ),
+        child: ClipOval(
+          child: Image.asset(
+            widget.image,
+            fit: BoxFit.cover,
+            filterQuality: FilterQuality.medium,
+            errorBuilder: (_, _, _) => const ColoredBox(
+              color: AppColors.primary,
+              child: Icon(Icons.shopping_bag_outlined, color: Colors.white),
+            ),
+          ),
+        ),
+      ),
+    );
+    final ghost = DecoratedBox(
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: AppColors.primary.withValues(alpha: 0.5),
+      ),
+    );
 
     return IgnorePointer(
       child: AnimatedBuilder(
-        animation: _t,
+        animation: _controller,
         builder: (context, _) {
-          final t = _t.value;
-          final size = startSize + (endSize - startSize) * t;
-          final center = _pointOnArc(t);
-          return Stack(
-            children: [
+          final v = _controller.value;
+          final children = <Widget>[];
+
+          // Soft trail behind it while it is moving fast.
+          if (v > _Timeline.liftEnd + 0.04 && v < _Timeline.landAt) {
+            for (var i = 3; i >= 1; i--) {
+              final back = math.max(_Timeline.liftEnd, v - i * 0.022);
+              final f = _frame(back);
+              children.add(
+                _place(
+                  ghost,
+                  f.center,
+                  f.scale * 0.9,
+                  0,
+                  (0.22 / i) * f.opacity,
+                ),
+              );
+            }
+          }
+
+          // The thumbnail itself.
+          if (v < _Timeline.landAt) {
+            final f = _frame(v);
+            children.add(
+              _place(thumbnail, f.center, f.scale, f.angle, f.opacity),
+            );
+          }
+
+          // Impact ripple spreading out from the cart icon.
+          if (v >= _Timeline.rippleStart) {
+            final r = Curves.easeOut.transform(
+              (v - _Timeline.rippleStart) / (1 - _Timeline.rippleStart),
+            );
+            const size = 44.0;
+            children.add(
               Positioned(
-                left: center.dx - size / 2,
-                top: center.dy - size / 2,
+                left: _end.dx - size / 2,
+                top: _end.dy - size / 2,
                 width: size,
                 height: size,
-                child: Opacity(
-                  // Fade slightly in the last moment as it "drops in".
-                  opacity: t < 0.85 ? 1 : 1 - (t - 0.85) / 0.15 * 0.6,
-                  child: Container(
+                child: Transform.scale(
+                  scale: 0.5 + 1.3 * r,
+                  child: DecoratedBox(
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       border: Border.all(
-                        color: Colors.white,
-                        width: 2 + 1 * (1 - t),
-                      ),
-                      boxShadow: [
-                        BoxShadow(
-                          color: AppColors.primary.withValues(alpha: 0.35),
-                          blurRadius: 16 * (1 - t) + 4,
-                          offset: const Offset(0, 6),
-                        ),
-                      ],
-                    ),
-                    child: ClipOval(
-                      child: Image.asset(
-                        widget.image,
-                        fit: BoxFit.cover,
-                        errorBuilder: (_, _, _) => Container(
-                          color: AppColors.primary,
-                          child: const Icon(
-                            Icons.shopping_bag_outlined,
-                            color: Colors.white,
-                          ),
-                        ),
+                        color: AppColors.accent.withValues(alpha: 1 - r),
+                        width: 3 * (1 - r) + 0.5,
                       ),
                     ),
                   ),
                 ),
               ),
-            ],
-          );
+            );
+          }
+
+          return Stack(children: children);
         },
       ),
     );

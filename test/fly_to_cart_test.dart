@@ -46,7 +46,8 @@ void main() {
     await frames(tester, 3);
 
     expect(flyingThumbnail, findsOneWidget, reason: 'mid-flight');
-    expect(badge('1'), findsOneWidget);
+    expect(badge('1'), findsNothing, reason: 'counts up only on landing');
+    expect(cart.state.totalItems, 1, reason: 'cart itself updates at once');
 
     await frames(tester, 10);
     expect(flyingThumbnail, findsNothing, reason: 'removed after landing');

@@ -47,10 +47,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
         flexibleSpace: Container(
           decoration: BoxDecoration(
             gradient: LinearGradient(
-              colors: [
-                const Color(0xFF6C63FF),
-                const Color(0xFF6C63FF).withOpacity(0.8),
-              ],
+              colors: [AppColors.primary, AppColors.primary.withOpacity(0.8)],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
@@ -180,7 +177,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
                     child: ElevatedButton(
                       onPressed: () => _placeOrder(context, cartState),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF6C63FF),
+                        backgroundColor: AppColors.primary,
                         foregroundColor: Colors.white,
                         padding: const EdgeInsets.symmetric(vertical: 18),
                         shape: RoundedRectangleBorder(
@@ -234,7 +231,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF6C63FF).withOpacity(0.1),
+            color: AppColors.primary.withOpacity(0.1),
             blurRadius: 20,
             offset: const Offset(0, 8),
           ),
@@ -300,7 +297,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
                   fontSize: 16,
                   fontWeight: FontWeight.w600,
                   color: cartState.totalPrice >= 100
-                      ? const Color(0xFF10B981)
+                      ? AppColors.success
                       : context.palette.textPrimary,
                 ),
               ),
@@ -325,7 +322,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
                 ),
                 decoration: BoxDecoration(
                   gradient: const LinearGradient(
-                    colors: [Color(0xFF6C63FF), Color(0xFF5B54E8)],
+                    colors: [AppColors.primary, AppColors.primaryEnd],
                   ),
                   borderRadius: BorderRadius.circular(8),
                 ),
@@ -360,7 +357,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
       validator: validator,
       decoration: InputDecoration(
         labelText: label,
-        prefixIcon: Icon(icon, color: const Color(0xFF6C63FF)),
+        prefixIcon: Icon(icon, color: AppColors.primary),
         filled: true,
         fillColor: context.palette.surface,
         border: OutlineInputBorder(
@@ -373,7 +370,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: Color(0xFF6C63FF), width: 2),
+          borderSide: const BorderSide(color: AppColors.primary, width: 2),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
@@ -391,7 +388,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF6C63FF).withOpacity(0.1),
+            color: AppColors.primary.withOpacity(0.1),
             blurRadius: 20,
             offset: const Offset(0, 8),
           ),
@@ -402,12 +399,12 @@ class _CheckoutPageState extends State<CheckoutPage> {
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: const Color(0xFF6C63FF).withOpacity(0.1),
+              color: AppColors.primary.withOpacity(0.1),
               borderRadius: BorderRadius.circular(12),
             ),
             child: const Icon(
               Icons.credit_card,
-              color: Color(0xFF6C63FF),
+              color: AppColors.primary,
               size: 28,
             ),
           ),
@@ -435,7 +432,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
               ],
             ),
           ),
-          const Icon(Icons.check_circle, color: Color(0xFF10B981), size: 28),
+          const Icon(Icons.check_circle, color: AppColors.success, size: 28),
         ],
       ),
     );
