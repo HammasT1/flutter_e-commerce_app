@@ -1,3 +1,5 @@
+import 'package:animations/animations.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 import 'app_palette.dart';
@@ -28,6 +30,7 @@ class AppTheme {
       extensions: [palette],
       scaffoldBackgroundColor: palette.background,
       dividerColor: palette.border,
+      pageTransitionsTheme: _pageTransitions(palette),
       appBarTheme: const AppBarTheme(
         elevation: 0,
         centerTitle: true,
@@ -85,6 +88,28 @@ class AppTheme {
           ),
         ),
       ),
+    );
+  }
+
+  /// Zoom-through (Material shared axis, scaled) between screens: the old
+  /// screen fades out while zooming slightly, the new one fades and zooms in.
+  ///
+  /// iPhone and Mac keep the native transition so the swipe-from-edge back
+  /// gesture still works.
+  static PageTransitionsTheme _pageTransitions(AppPalette palette) {
+    final zoomThrough = SharedAxisPageTransitionsBuilder(
+      transitionType: SharedAxisTransitionType.scaled,
+      // Matches the page background, so no white flash in dark mode.
+      fillColor: palette.background,
+    );
+    return PageTransitionsTheme(
+      builders: {
+        for (final platform in TargetPlatform.values)
+          platform:
+              platform == TargetPlatform.iOS || platform == TargetPlatform.macOS
+              ? const CupertinoPageTransitionsBuilder()
+              : zoomThrough,
+      },
     );
   }
 }

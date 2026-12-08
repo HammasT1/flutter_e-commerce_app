@@ -1,3 +1,4 @@
+import 'package:animations/animations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_ecommerce_app/main.dart';
@@ -75,8 +76,10 @@ class FavoritesPage extends StatelessWidget {
                   icon: const Icon(Icons.delete_outline_rounded),
                   tooltip: 'Clear Favorites',
                   onPressed: () {
-                    showDialog(
+                    showModal(
                       context: context,
+                      // Fades and scales in, instead of the default pop.
+                      configuration: const FadeScaleTransitionConfiguration(),
                       builder: (dialogContext) => AlertDialog(
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(20),
