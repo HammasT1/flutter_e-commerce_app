@@ -30,10 +30,16 @@ Future<void> pumpApp(
   FavoritesBloc? favorites,
   OrderBloc? orders,
   ThemeCubit? theme,
+  RecentlyViewedCubit? recent,
   Size size = const Size(412, 915),
 }) async {
   final themeCubit =
       theme ?? await tester.runAsync(createThemeCubit) as ThemeCubit;
+  final recentCubit =
+      recent ??
+      RecentlyViewedCubit(
+        (await tester.runAsync(SharedPreferences.getInstance))!,
+      );
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1.0;
   addTearDown(tester.view.reset);
@@ -49,6 +55,7 @@ Future<void> pumpApp(
         BlocProvider.value(value: favorites ?? FavoritesBloc()),
         BlocProvider.value(value: orders ?? OrderBloc()),
         BlocProvider.value(value: themeCubit),
+        BlocProvider.value(value: recentCubit),
       ],
       child: BlocBuilder<ThemeCubit, ThemeMode>(
         builder: (_, mode) => MaterialApp(

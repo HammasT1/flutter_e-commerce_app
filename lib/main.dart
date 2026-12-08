@@ -15,6 +15,7 @@ import 'features/shop/data/repositories/shop_repository_impl.dart';
 import 'features/shop/presentation/bloc/shop_bloc.dart';
 import 'features/shop/presentation/bloc/cart_bloc.dart';
 import 'features/shop/presentation/bloc/favorites_bloc.dart';
+import 'features/shop/presentation/bloc/recently_viewed_cubit.dart';
 import 'core/widgets/aurora_background.dart';
 import 'features/shop/presentation/pages/main_shell.dart';
 
@@ -23,6 +24,7 @@ export 'features/shop/presentation/bloc/shop_bloc.dart';
 export 'features/shop/presentation/bloc/cart_bloc.dart';
 export 'features/shop/presentation/bloc/favorites_bloc.dart';
 export 'features/shop/presentation/bloc/order_bloc.dart';
+export 'features/shop/presentation/bloc/recently_viewed_cubit.dart';
 export 'features/shop/domain/entities/product.dart';
 
 // ==========================================
@@ -84,6 +86,7 @@ Future<void> init() async {
   sl.registerFactory(() => FavoritesBloc());
   sl.registerFactory(() => OrderBloc());
   sl.registerLazySingleton(() => ThemeCubit(sl()));
+  sl.registerLazySingleton(() => RecentlyViewedCubit(sl()));
 }
 
 Future<void> main() async {
@@ -104,6 +107,7 @@ class MyApp extends StatelessWidget {
         BlocProvider(create: (context) => sl<FavoritesBloc>()),
         BlocProvider(create: (context) => sl<OrderBloc>()),
         BlocProvider.value(value: sl<ThemeCubit>()),
+        BlocProvider.value(value: sl<RecentlyViewedCubit>()),
       ],
       child: BlocBuilder<ThemeCubit, ThemeMode>(
         builder: (context, themeMode) => MaterialApp(

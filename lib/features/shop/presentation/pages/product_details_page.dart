@@ -3,7 +3,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_ecommerce_app/features/shop/domain/entities/product.dart';
 import 'package:flutter_ecommerce_app/main.dart';
 import 'package:flutter_ecommerce_app/core/theme/app_palette.dart';
+import '../../domain/usecases/get_recommendations.dart';
 import '../widgets/product_image.dart';
+import '../widgets/product_shelf.dart';
 import '../widgets/fly_to_cart.dart';
 
 class ProductDetailsPage extends StatefulWidget {
@@ -43,6 +45,35 @@ class _ProductDetailsPageState extends State<ProductDetailsPage>
         );
 
     _animationController.forward();
+  }
+
+  bool _viewRecorded = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_viewRecorded) return;
+    _viewRecorded = true;
+    // Add to "Recently viewed" once the page has finished opening. Doing it
+    // straight away would reorder the Home strip while the photo is still
+    // flying out of it.
+    final animation = ModalRoute.of(context)?.animation;
+    if (animation == null || animation.isCompleted) {
+      _recordView();
+      return;
+    }
+    void onStatus(AnimationStatus status) {
+      if (status == AnimationStatus.forward) return;
+      animation.removeStatusListener(onStatus);
+      if (status == AnimationStatus.completed) _recordView();
+    }
+
+    animation.addStatusListener(onStatus);
+  }
+
+  void _recordView() {
+    if (!mounted) return;
+    context.read<RecentlyViewedCubit>().add(widget.product);
   }
 
   @override
@@ -432,6 +463,31 @@ class _ProductDetailsPageState extends State<ProductDetailsPage>
                           ),
                         ],
                       ),
+                    ),
+
+                    // You may also like
+                    BlocBuilder<ShopBloc, ShopState>(
+                      builder: (context, state) {
+                        final suggestions = state is ShopLoaded
+                            ? getRecommendations(
+                                widget.product,
+                                state.products,
+                              )
+                            : const <Product>[];
+                        if (suggestions.isEmpty) {
+                          return const SizedBox.shrink();
+                        }
+                        return Padding(
+                          padding: const EdgeInsets.only(top: 32),
+                          child: ProductShelf(
+                            title: 'You may also like',
+                            icon: Icons.auto_awesome_rounded,
+                            products: suggestions,
+                            heroSource: 'similar',
+                            padding: 24,
+                          ),
+                        );
+                      },
                     ),
 
                     const SizedBox(height: 100),

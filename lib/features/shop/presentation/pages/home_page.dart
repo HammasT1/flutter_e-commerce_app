@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_ecommerce_app/main.dart';
 import 'package:flutter_ecommerce_app/features/shop/domain/entities/product.dart';
 import '../widgets/product_image.dart';
+import '../widgets/product_shelf.dart';
 import '../widgets/product_navigation.dart';
 import 'package:flutter_ecommerce_app/core/theme/app_palette.dart';
 import 'package:flutter_ecommerce_app/core/theme/theme_cubit.dart';
@@ -277,7 +278,6 @@ class _HomePageState extends State<HomePage> {
                       top: 120,
                       left: 20,
                       right: 20,
-                      bottom: 20,
                     ),
                     sliver: SliverToBoxAdapter(
                       child: Column(
@@ -367,7 +367,25 @@ class _HomePageState extends State<HomePage> {
                             ),
                           ),
                           const SizedBox(height: 24),
-
+                        ],
+                      ),
+                    ),
+                  ),
+                  // Only on the plain "All" view, not while searching
+                  // or filtering.
+                  if (_searchQuery.isEmpty &&
+                      _selectedCategory == _allCategories)
+                    _RecentlyViewedSliver(catalog: state.products),
+                  SliverPadding(
+                    padding: const EdgeInsets.only(
+                      left: 20,
+                      right: 20,
+                      bottom: 20,
+                    ),
+                    sliver: SliverToBoxAdapter(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
                           // Title + sort
                           Row(
                             crossAxisAlignment: CrossAxisAlignment.end,
@@ -593,6 +611,41 @@ class _HomePageState extends State<HomePage> {
           );
         },
       ),
+    );
+  }
+}
+
+/// "Recently viewed" strip, or nothing when the user hasn't opened any
+/// product yet.
+class _RecentlyViewedSliver extends StatelessWidget {
+  final List<Product> catalog;
+
+  const _RecentlyViewedSliver({required this.catalog});
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<RecentlyViewedCubit, List<int>>(
+      builder: (context, ids) {
+        final products = RecentlyViewedCubit.resolve(ids, catalog);
+        if (products.isEmpty) {
+          return const SliverToBoxAdapter(child: SizedBox.shrink());
+        }
+        return SliverToBoxAdapter(
+          child: Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: ProductShelf(
+              title: 'Recently viewed',
+              icon: Icons.history_rounded,
+              products: products,
+              heroSource: 'recent',
+              action: TextButton(
+                onPressed: () => context.read<RecentlyViewedCubit>().clear(),
+                child: const Text('Clear'),
+              ),
+            ),
+          ),
+        );
+      },
     );
   }
 }
