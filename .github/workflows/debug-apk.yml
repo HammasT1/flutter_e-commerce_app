@@ -1,0 +1,103 @@
+name: Debug APK
+
+# Builds a debug APK when a version tag (v1.0.0, v1.2.3, ...) is pushed and
+# attaches it to a GitHub Release for that tag. It can also be started by
+# hand from the Actions tab; the APK is then only kept as a run artifact.
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write # needed to create the release
+
+concurrency:
+  group: debug-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FLUTTER_VERSION: "3.47.5"
+
+jobs:
+  build:
+    name: Test and build debug APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v5
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Install packages
+        run: flutter pub get
+
+      - name: Analyze
+        run: flutter analyze --no-fatal-infos
+
+      # Skips test/widget_test.dart: Flutter's template counter test, which
+      # checks a counter screen this app doesn't have.
+      - name: Run tests
+        run: |
+          tests=$(find test -name '*_test.dart' ! -path test/widget_test.dart | sort)
+          flutter test --concurrency=1 $tests
+
+      # Tag v1.4.0 -> version 1.4.0. Manual runs keep the pubspec version.
+      - name: Work out version
+        id: version
+        run: |
+          if [[ "$GITHUB_REF_TYPE" == "tag" ]]; then
+            name="${GITHUB_REF_NAME#v}"
+          else
+            name="$(grep -m1 '^version:' pubspec.yaml | sed 's/version: *//; s/+.*//')"
+          fi
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          echo "Version: $name (build ${{ github.run_number }})"
+
+      - name: Build debug APK
+        run: >
+          flutter build apk --debug
+          --build-name=${{ steps.version.outputs.name }}
+          --build-number=${{ github.run_number }}
+
+      - name: Rename APK
+        id: apk
+        run: |
+          file="flutter-ecommerce-app-${{ steps.version.outputs.name }}-debug.apk"
+          mv build/app/outputs/flutter-apk/app-debug.apk "$file"
+          echo "file=$file" >> "$GITHUB_OUTPUT"
+
+      - name: Upload APK as run artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.apk.outputs.file }}
+          path: ${{ steps.apk.outputs.file }}
+          retention-days: 30
+
+      - name: Publish GitHub Release
+        if: github.ref_type == 'tag'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ steps.apk.outputs.file }}
+          name: ${{ github.ref_name }} (debug)
+          generate_release_notes: true
+          body: |
+            Debug build of the Flutter E-commerce app.
+
+            **Install:** download the `.apk` below on an Android phone and
+            open it (allow installing from unknown sources if asked).
+            Debug builds are larger and slower than release builds.
