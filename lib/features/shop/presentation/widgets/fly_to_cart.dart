@@ -5,7 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/theme/app_palette.dart';
 import '../bloc/cart_bloc.dart';
-import '../pages/cart_page.dart';
+import '../pages/main_shell.dart';
 
 /// Cart icon with an item-count badge. Opens the cart when tapped, and
 /// bounces when a product lands in it (see [flyToCart]).
@@ -15,7 +15,15 @@ import '../pages/cart_page.dart';
 class CartIconButton extends StatefulWidget {
   final Color iconColor;
 
-  const CartIconButton({super.key, this.iconColor = Colors.white});
+  /// When false, shows just the icon and badge, and the parent handles taps
+  /// (used in the bottom navigation bar).
+  final bool interactive;
+
+  const CartIconButton({
+    super.key,
+    this.iconColor = Colors.white,
+    this.interactive = true,
+  });
 
   @override
   State<CartIconButton> createState() => CartIconButtonState();
@@ -73,7 +81,10 @@ class CartIconButtonState extends State<CartIconButton>
   /// The cart icon on the screen the user is looking at, if any.
   static CartIconButtonState? onCurrentScreen() {
     for (final state in _instances) {
-      if (state.mounted && (ModalRoute.of(state.context)?.isCurrent ?? true)) {
+      if (state.mounted &&
+          (ModalRoute.of(state.context)?.isCurrent ?? true) &&
+          // Skip icons on hidden tabs.
+          TickerMode.valuesOf(state.context).enabled) {
         return state;
       }
     }
@@ -120,32 +131,34 @@ class CartIconButtonState extends State<CartIconButton>
       buildWhen: (a, b) => a.totalItems != b.totalItems,
       builder: (context, cartState) {
         final count = math.max(0, cartState.totalItems - _inFlight);
+        final icon = AnimatedBuilder(
+          animation: _bounce,
+          builder: (_, child) => Transform.rotate(
+            angle: _tilt.value,
+            child: Transform.scale(scale: _scale.value, child: child),
+          ),
+          child: Icon(
+            Icons.shopping_cart_outlined,
+            key: _iconKey,
+            size: 24,
+            color: widget.iconColor,
+          ),
+        );
         return Stack(
           clipBehavior: Clip.none,
           children: [
-            IconButton(
-              tooltip: 'Cart',
-              onPressed: () => Navigator.of(
-                context,
-              ).push(MaterialPageRoute(builder: (_) => const CartPage())),
-              icon: AnimatedBuilder(
-                animation: _bounce,
-                builder: (_, child) => Transform.rotate(
-                  angle: _tilt.value,
-                  child: Transform.scale(scale: _scale.value, child: child),
-                ),
-                child: Icon(
-                  Icons.shopping_cart_outlined,
-                  key: _iconKey,
-                  size: 24,
-                  color: widget.iconColor,
-                ),
-              ),
-            ),
+            if (widget.interactive)
+              IconButton(
+                tooltip: 'Cart',
+                onPressed: () => openCart(context),
+                icon: icon,
+              )
+            else
+              Padding(padding: const EdgeInsets.all(4), child: icon),
             if (count > 0)
               Positioned(
-                right: 6,
-                top: 6,
+                right: widget.interactive ? 6 : -6,
+                top: widget.interactive ? 6 : -6,
                 child: IgnorePointer(
                   child: ScaleTransition(
                     scale: _scale,

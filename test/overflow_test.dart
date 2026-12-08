@@ -8,6 +8,9 @@ import 'helpers/test_fonts.dart';
 
 import 'package:flutter_ecommerce_app/main.dart';
 import 'package:flutter_ecommerce_app/features/shop/presentation/pages/home_page.dart';
+import 'package:flutter_ecommerce_app/features/shop/presentation/pages/main_shell.dart';
+import 'package:flutter_ecommerce_app/features/shop/presentation/pages/profile_page.dart';
+import 'package:flutter_ecommerce_app/features/shop/presentation/pages/search_page.dart';
 import 'package:flutter_ecommerce_app/features/shop/presentation/pages/cart_page.dart';
 import 'package:flutter_ecommerce_app/features/shop/presentation/pages/favorites_page.dart';
 import 'package:flutter_ecommerce_app/features/shop/presentation/pages/checkout_page.dart';
@@ -36,6 +39,9 @@ const sampleProduct = Product(
 
 final pages = <String, Widget Function()>{
   'Home': () => const HomePage(),
+  'Shell (tabs)': () => const MainShell(),
+  'Search': () => const SearchPage(),
+  'Profile': () => const ProfilePage(),
   'Details': () => const ProductDetailsPage(product: sampleProduct),
   'Cart': () => const CartPage(),
   'Favorites': () => const FavoritesPage(),

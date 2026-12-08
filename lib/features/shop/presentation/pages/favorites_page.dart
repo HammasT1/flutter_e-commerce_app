@@ -6,6 +6,7 @@ import '../widgets/product_navigation.dart';
 import 'package:flutter_ecommerce_app/core/theme/app_palette.dart';
 import '../widgets/fly_to_cart.dart';
 import 'package:flutter_ecommerce_app/core/widgets/app_animation.dart';
+import 'main_shell.dart';
 
 class FavoritesPage extends StatelessWidget {
   const FavoritesPage({super.key});
@@ -43,26 +44,22 @@ class FavoritesPage extends StatelessWidget {
             ],
           ),
         ),
-        leading: Container(
-          margin: const EdgeInsets.only(left: 8),
-          decoration: BoxDecoration(
-            color: Colors.white.withOpacity(0.2),
-            borderRadius: BorderRadius.circular(12),
-          ),
-          child: IconButton(
-            icon: const Icon(Icons.arrow_back_rounded),
-            onPressed: () => Navigator.pop(context),
-          ),
-        ),
+        // Only when opened on top of another screen, not as a tab.
+        automaticallyImplyLeading: false,
+        leading: (ModalRoute.of(context)?.canPop ?? false)
+            ? Container(
+                margin: const EdgeInsets.only(left: 8),
+                decoration: BoxDecoration(
+                  color: Colors.white.withOpacity(0.2),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: IconButton(
+                  icon: const Icon(Icons.arrow_back_rounded),
+                  onPressed: () => Navigator.pop(context),
+                ),
+              )
+            : null,
         actions: [
-          Container(
-            margin: const EdgeInsets.only(right: 8),
-            decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.2),
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: const CartIconButton(),
-          ),
           BlocBuilder<FavoritesBloc, FavoritesState>(
             builder: (context, state) {
               if (state.favorites.isEmpty) return const SizedBox.shrink();
@@ -143,7 +140,7 @@ class FavoritesPage extends StatelessWidget {
                     ),
                     const SizedBox(height: 32),
                     ElevatedButton.icon(
-                      onPressed: () => Navigator.pop(context),
+                      onPressed: () => showHomeTab(context),
                       icon: const Icon(Icons.shopping_bag_rounded),
                       label: const Text('Browse Products'),
                       style: ElevatedButton.styleFrom(

@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:flutter_ecommerce_app/main.dart';
 import 'package:flutter_ecommerce_app/features/shop/presentation/pages/cart_page.dart';
-import 'package:flutter_ecommerce_app/features/shop/presentation/pages/favorites_page.dart';
+import 'package:flutter_ecommerce_app/features/shop/presentation/pages/main_shell.dart';
 import 'package:flutter_ecommerce_app/features/shop/presentation/pages/product_details_page.dart';
 import 'package:flutter_ecommerce_app/features/shop/presentation/widgets/fly_to_cart.dart';
 
@@ -35,11 +35,11 @@ Future<void> frames(WidgetTester tester, int count) async {
 void main() {
   setUpAll(loadRealFonts);
 
-  testWidgets('Home: product flies to the cart and the badge updates', (
+  testWidgets('Home: product flies to the Cart tab and the badge updates', (
     tester,
   ) async {
     final cart = CartBloc();
-    await pumpApp(tester, cart: cart);
+    await pumpApp(tester, page: const MainShell(), cart: cart);
     expect(badge('1'), findsNothing);
 
     await tester.tap(find.byIcon(Icons.add_shopping_cart_rounded).first);
@@ -51,6 +51,7 @@ void main() {
 
     await frames(tester, 10);
     expect(flyingThumbnail, findsNothing, reason: 'removed after landing');
+    expect(badge('1'), findsOneWidget, reason: 'nav bar badge after landing');
     expect(cart.state.totalItems, 1);
     await settleTimers(tester);
   });
@@ -71,9 +72,13 @@ void main() {
     await settleTimers(tester);
   });
 
-  testWidgets('Favorites: has a cart icon that opens the cart', (tester) async {
+  testWidgets('Favorites tab: flies to the Cart tab, which opens the cart', (
+    tester,
+  ) async {
     final favorites = FavoritesBloc()..add(ToggleFavorite(watch));
-    await pumpApp(tester, page: const FavoritesPage(), favorites: favorites);
+    await pumpApp(tester, page: const MainShell(), favorites: favorites);
+    await tester.tap(find.byTooltip('Favorites'));
+    await frames(tester, 4);
 
     await tester.tap(find.byIcon(Icons.add_shopping_cart_rounded));
     await frames(tester, 3);
@@ -83,6 +88,7 @@ void main() {
     await tester.tap(find.byTooltip('Cart'));
     await frames(tester, 10);
     expect(find.byType(CartPage), findsOneWidget);
+    expect(find.text('Smart Watch'), findsOneWidget);
     await settleTimers(tester);
   });
 
@@ -94,7 +100,7 @@ void main() {
     addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
 
     final cart = CartBloc();
-    await pumpApp(tester, cart: cart);
+    await pumpApp(tester, page: const MainShell(), cart: cart);
 
     await tester.tap(find.byIcon(Icons.add_shopping_cart_rounded).first);
     await frames(tester, 3);

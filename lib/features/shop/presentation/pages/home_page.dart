@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_ecommerce_app/main.dart';
 import 'package:flutter_ecommerce_app/features/shop/domain/entities/product.dart';
-import 'favorites_page.dart';
 import '../widgets/product_navigation.dart';
 import 'package:flutter_ecommerce_app/core/theme/app_palette.dart';
 import 'package:flutter_ecommerce_app/core/theme/theme_cubit.dart';
 import '../widgets/fly_to_cart.dart';
 import 'package:flutter_ecommerce_app/core/widgets/app_animation.dart';
 import 'package:flutter_ecommerce_app/core/widgets/gradient_text.dart';
+import '../widgets/category_icon.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -148,84 +148,6 @@ class _HomePageState extends State<HomePage> {
               tooltip: 'Refresh Products',
               onPressed: () => context.read<ShopBloc>().add(LoadProducts()),
             ),
-          ),
-          Container(
-            margin: const EdgeInsets.only(right: 8),
-            decoration: BoxDecoration(
-              color: Colors.white.withOpacity(0.2),
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: BlocBuilder<FavoritesBloc, FavoritesState>(
-              builder: (context, favoritesState) {
-                return Stack(
-                  children: [
-                    IconButton(
-                      icon: const Icon(Icons.favorite_rounded, size: 24),
-                      tooltip: 'Favorites',
-                      onPressed: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (newContext) => MultiBlocProvider(
-                              providers: [
-                                BlocProvider.value(
-                                  value: context.read<FavoritesBloc>(),
-                                ),
-                                BlocProvider.value(
-                                  value: context.read<CartBloc>(),
-                                ),
-                              ],
-                              child: const FavoritesPage(),
-                            ),
-                          ),
-                        );
-                      },
-                    ),
-                    if (favoritesState.totalFavorites > 0)
-                      Positioned(
-                        right: 6,
-                        top: 6,
-                        child: Container(
-                          padding: const EdgeInsets.all(4),
-                          decoration: BoxDecoration(
-                            color: AppColors.accent,
-                            shape: BoxShape.circle,
-                            boxShadow: [
-                              BoxShadow(
-                                color: AppColors.accent.withOpacity(0.5),
-                                blurRadius: 4,
-                                offset: const Offset(0, 2),
-                              ),
-                            ],
-                          ),
-                          constraints: const BoxConstraints(
-                            minWidth: 18,
-                            minHeight: 18,
-                          ),
-                          child: Center(
-                            child: Text(
-                              '${favoritesState.totalFavorites}',
-                              style: const TextStyle(
-                                color: Colors.white,
-                                fontSize: 10,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                  ],
-                );
-              },
-            ),
-          ),
-          Container(
-            margin: const EdgeInsets.only(right: 12),
-            decoration: BoxDecoration(
-              color: Colors.white.withOpacity(0.2),
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: const CartIconButton(),
           ),
         ],
       ),
@@ -434,7 +356,7 @@ class _HomePageState extends State<HomePage> {
                                 return _CategoryChip(
                                   label: category,
                                   count: count,
-                                  icon: _categoryIcon(category),
+                                  icon: categoryIcon(category),
                                   selected: _selectedCategory == category,
                                   onTap: () => setState(
                                     () => _selectedCategory = category,
@@ -1055,23 +977,6 @@ class _ProductCardState extends State<_ProductCard>
         ),
       ),
     );
-  }
-}
-
-IconData _categoryIcon(String category) {
-  switch (category) {
-    case 'All':
-      return Icons.apps_rounded;
-    case 'Audio':
-      return Icons.headphones_rounded;
-    case 'Wearables':
-      return Icons.watch_rounded;
-    case 'Accessories':
-      return Icons.cable_rounded;
-    case 'Power':
-      return Icons.battery_charging_full_rounded;
-    default:
-      return Icons.category_outlined;
   }
 }
 

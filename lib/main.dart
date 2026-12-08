@@ -15,8 +15,8 @@ import 'features/shop/data/repositories/shop_repository_impl.dart';
 import 'features/shop/presentation/bloc/shop_bloc.dart';
 import 'features/shop/presentation/bloc/cart_bloc.dart';
 import 'features/shop/presentation/bloc/favorites_bloc.dart';
-import 'features/shop/presentation/pages/home_page.dart';
 import 'core/widgets/aurora_background.dart';
+import 'features/shop/presentation/pages/main_shell.dart';
 
 // Export for use in other files
 export 'features/shop/presentation/bloc/shop_bloc.dart';
@@ -113,7 +113,7 @@ class MyApp extends StatelessWidget {
           darkTheme: AppTheme.dark,
           themeMode: themeMode,
           builder: (context, child) => AuroraBackground(child: child!),
-          home: const HomePage(),
+          home: const MainShell(),
         ),
       ),
     );

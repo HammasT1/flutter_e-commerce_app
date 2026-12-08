@@ -6,6 +6,7 @@ import 'checkout_page.dart';
 import '../widgets/product_navigation.dart';
 import 'package:flutter_ecommerce_app/core/theme/app_palette.dart';
 import 'package:flutter_ecommerce_app/core/widgets/app_animation.dart';
+import 'main_shell.dart';
 
 class CartPage extends StatelessWidget {
   const CartPage({super.key});
@@ -43,17 +44,21 @@ class CartPage extends StatelessWidget {
             ],
           ),
         ),
-        leading: Container(
-          margin: const EdgeInsets.only(left: 8),
-          decoration: BoxDecoration(
-            color: Colors.white.withOpacity(0.2),
-            borderRadius: BorderRadius.circular(12),
-          ),
-          child: IconButton(
-            icon: const Icon(Icons.arrow_back_rounded),
-            onPressed: () => Navigator.pop(context),
-          ),
-        ),
+        // Only when opened on top of another screen, not as a tab.
+        automaticallyImplyLeading: false,
+        leading: (ModalRoute.of(context)?.canPop ?? false)
+            ? Container(
+                margin: const EdgeInsets.only(left: 8),
+                decoration: BoxDecoration(
+                  color: Colors.white.withOpacity(0.2),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: IconButton(
+                  icon: const Icon(Icons.arrow_back_rounded),
+                  onPressed: () => Navigator.pop(context),
+                ),
+              )
+            : null,
         actions: [
           BlocBuilder<CartBloc, CartState>(
             builder: (context, state) {
@@ -133,7 +138,7 @@ class CartPage extends StatelessWidget {
                     ),
                     const SizedBox(height: 32),
                     ElevatedButton.icon(
-                      onPressed: () => Navigator.pop(context),
+                      onPressed: () => showHomeTab(context),
                       icon: const Icon(Icons.shopping_bag_rounded),
                       label: const Text('Continue Shopping'),
                     ),

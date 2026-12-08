@@ -7,6 +7,7 @@ import 'package:flutter_ecommerce_app/main.dart';
 import 'package:flutter_ecommerce_app/core/theme/app_palette.dart';
 import 'package:flutter_ecommerce_app/core/theme/app_theme.dart';
 import 'package:flutter_ecommerce_app/features/shop/presentation/pages/cart_page.dart';
+import 'package:flutter_ecommerce_app/features/shop/presentation/pages/product_details_page.dart';
 
 import 'helpers/pump_app.dart';
 import 'helpers/test_fonts.dart';
@@ -48,7 +49,9 @@ void main() {
   });
 
   testWidgets('opening the cart zooms through', (tester) async {
-    await pumpApp(tester);
+    // A product page opened on its own (outside the tab shell) opens the
+    // cart as a new screen.
+    await pumpApp(tester, page: const ProductDetailsPage(product: watch));
 
     await tester.tap(find.byTooltip('Cart'));
     await tester.pump();
