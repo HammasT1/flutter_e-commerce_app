@@ -56,6 +56,23 @@ void main() {
     await settleTimers(tester);
   });
 
+  testWidgets('Home: the "added to cart" snackbar hides by itself', (
+    tester,
+  ) async {
+    await pumpApp(tester, page: const MainShell());
+    await tester.tap(find.byIcon(Icons.add_shopping_cart_rounded).first);
+    await tester.pump();
+    expect(find.textContaining('added to cart'), findsOneWidget);
+    expect(find.text('UNDO'), findsOneWidget);
+
+    // 2 s on screen plus the slide-out.
+    for (var i = 0; i < 40; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(find.textContaining('added to cart'), findsNothing);
+    await settleTimers(tester);
+  });
+
   testWidgets('Details: has a cart icon and Add to Cart flies to it', (
     tester,
   ) async {

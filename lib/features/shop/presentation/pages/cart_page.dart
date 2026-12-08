@@ -390,7 +390,10 @@ class _CartSummary extends StatelessWidget {
           ),
         ],
       ),
+      // Bottom only: the page draws behind the app bar, so a top inset here
+      // would add the app bar's height as empty space above the totals.
       child: SafeArea(
+        top: false,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [

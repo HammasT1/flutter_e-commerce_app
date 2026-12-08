@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="220" viewBox="0 0 880 220" role="img" aria-label="Midnight Aurora palette: Violet #7C3AED, Cyan #06B6D4, Pink #F472B6, Midnight #0B0B1E, Lavender #F6F5FF">
+  <defs>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7C3AED"/>
+      <stop offset="1" stop-color="#06B6D4"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="bar"><rect x="24" y="24" width="832" height="56" rx="16"/></clipPath>
+    <style>
+      text { font-family: 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+      .name { font-size: 15px; font-weight: 700; fill: #E9E5FF; }
+      .hex { font-size: 13px; fill: #A5A1C9; font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; }
+      .sw { animation: bob 4s ease-in-out infinite; }
+      @keyframes bob { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-5px) } }
+    </style>
+  </defs>
+  <rect width="880" height="220" rx="24" fill="#0B0B1E"/>
+
+  <!-- Brand gradient bar with a moving sheen -->
+  <rect x="24" y="24" width="832" height="56" rx="16" fill="url(#brand)"/>
+  <g clip-path="url(#bar)">
+    <rect y="24" width="220" height="56" fill="url(#sheen)">
+      <animate attributeName="x" values="-240;880" dur="3.5s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+  <text x="48" y="59" font-size="17" font-weight="700" fill="#FFFFFF" letter-spacing="1">BRAND GRADIENT</text>
+  <text x="832" y="59" font-size="14" fill="#FFFFFF" fill-opacity="0.85" text-anchor="end" font-family="ui-monospace, Menlo, Consolas, monospace">#7C3AED → #06B6D4</text>
+
+  <!-- Swatches -->
+  <g class="sw">
+    <rect x="24" y="104" width="56" height="56" rx="16" fill="#7C3AED"/>
+    <text class="name" x="94" y="128">Violet</text><text class="hex" x="94" y="150">#7C3AED</text>
+  </g>
+  <g class="sw" style="animation-delay:.4s">
+    <rect x="196" y="104" width="56" height="56" rx="16" fill="#06B6D4"/>
+    <text class="name" x="266" y="128">Cyan</text><text class="hex" x="266" y="150">#06B6D4</text>
+  </g>
+  <g class="sw" style="animation-delay:.8s">
+    <rect x="368" y="104" width="56" height="56" rx="16" fill="#F472B6"/>
+    <text class="name" x="438" y="128">Pink</text><text class="hex" x="438" y="150">#F472B6</text>
+  </g>
+  <g class="sw" style="animation-delay:1.2s">
+    <rect x="540" y="104" width="56" height="56" rx="16" fill="#15152E" stroke="#FFFFFF" stroke-opacity="0.2"/>
+    <text class="name" x="610" y="128">Midnight</text><text class="hex" x="610" y="150">#0B0B1E</text>
+  </g>
+  <g class="sw" style="animation-delay:1.6s">
+    <rect x="712" y="104" width="56" height="56" rx="16" fill="#F6F5FF"/>
+    <text class="name" x="782" y="128">Lavender</text><text class="hex" x="782" y="150">#F6F5FF</text>
+  </g>
+
+  <text x="24" y="196" font-size="13" fill="#77739B">Dark mode: midnight indigo surfaces  ·  Light mode: soft lavender surfaces  ·  Accents shared by both</text>
+</svg>

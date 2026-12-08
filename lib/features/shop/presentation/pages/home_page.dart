@@ -961,6 +961,10 @@ class _ProductCardState extends State<_ProductCard>
                                             ),
                                           ),
                                           duration: const Duration(seconds: 2),
+                                          // A snackbar with an action stays
+                                          // until dismissed unless told not
+                                          // to; hide it after [duration].
+                                          persist: false,
                                           action: SnackBarAction(
                                             label: 'UNDO',
                                             textColor: Colors.white,
