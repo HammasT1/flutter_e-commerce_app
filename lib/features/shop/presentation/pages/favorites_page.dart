@@ -4,6 +4,7 @@ import 'package:flutter_ecommerce_app/main.dart';
 import '../widgets/product_navigation.dart';
 import 'package:flutter_ecommerce_app/core/theme/app_palette.dart';
 import '../widgets/fly_to_cart.dart';
+import 'package:flutter_ecommerce_app/core/widgets/app_animation.dart';
 
 class FavoritesPage extends StatelessWidget {
   const FavoritesPage({super.key});
@@ -119,7 +120,7 @@ class FavoritesPage extends StatelessWidget {
                 gradient: LinearGradient(
                   colors: [
                     context.palette.background,
-                    Colors.white.withOpacity(0.9),
+                    context.palette.surface.withOpacity(0.9),
                   ],
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
@@ -129,18 +130,7 @@ class FavoritesPage extends StatelessWidget {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Container(
-                      padding: const EdgeInsets.all(32),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFFF6584).withOpacity(0.1),
-                        shape: BoxShape.circle,
-                      ),
-                      child: const Icon(
-                        Icons.favorite_border,
-                        size: 100,
-                        color: Color(0xFFFF6584),
-                      ),
-                    ),
+                    const AppAnimationView(AppAnimation.emptyFavorites),
                     const SizedBox(height: 32),
                     Text(
                       'No Favorites Yet',
@@ -178,7 +168,7 @@ class FavoritesPage extends StatelessWidget {
               gradient: LinearGradient(
                 colors: [
                   context.palette.background,
-                  Colors.white.withOpacity(0.9),
+                  context.palette.surface.withOpacity(0.9),
                 ],
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,

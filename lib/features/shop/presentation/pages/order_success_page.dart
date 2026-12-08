@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_ecommerce_app/features/shop/presentation/bloc/order_bloc.dart';
 import 'package:intl/intl.dart';
 import 'package:flutter_ecommerce_app/core/theme/app_palette.dart';
+import 'package:flutter_ecommerce_app/core/widgets/app_animation.dart';
 
 class OrderSuccessPage extends StatelessWidget {
   const OrderSuccessPage({super.key});
@@ -47,27 +48,7 @@ class OrderSuccessPage extends StatelessWidget {
             child: Column(
               children: [
                 // Success Icon
-                Container(
-                  padding: const EdgeInsets.all(24),
-                  decoration: BoxDecoration(
-                    gradient: const LinearGradient(
-                      colors: [Color(0xFF10B981), Color(0xFF059669)],
-                    ),
-                    shape: BoxShape.circle,
-                    boxShadow: [
-                      BoxShadow(
-                        color: const Color(0xFF10B981).withOpacity(0.3),
-                        blurRadius: 30,
-                        offset: const Offset(0, 10),
-                      ),
-                    ],
-                  ),
-                  child: const Icon(
-                    Icons.check_rounded,
-                    size: 80,
-                    color: Colors.white,
-                  ),
-                ),
+                const AppAnimationView(AppAnimation.orderSuccess),
                 const SizedBox(height: 32),
 
                 // Success Message

@@ -27,6 +27,7 @@ Future<void> pumpApp(
   Widget page = const HomePage(),
   CartBloc? cart,
   FavoritesBloc? favorites,
+  OrderBloc? orders,
   ThemeCubit? theme,
   Size size = const Size(412, 915),
 }) async {
@@ -45,7 +46,7 @@ Future<void> pumpApp(
         ),
         BlocProvider.value(value: cart ?? CartBloc()),
         BlocProvider.value(value: favorites ?? FavoritesBloc()),
-        BlocProvider(create: (_) => OrderBloc()),
+        BlocProvider.value(value: orders ?? OrderBloc()),
         BlocProvider.value(value: themeCubit),
       ],
       child: BlocBuilder<ThemeCubit, ThemeMode>(

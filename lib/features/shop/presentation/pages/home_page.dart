@@ -7,6 +7,7 @@ import '../widgets/product_navigation.dart';
 import 'package:flutter_ecommerce_app/core/theme/app_palette.dart';
 import 'package:flutter_ecommerce_app/core/theme/theme_cubit.dart';
 import '../widgets/fly_to_cart.dart';
+import 'package:flutter_ecommerce_app/core/widgets/app_animation.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -235,7 +236,7 @@ class _HomePageState extends State<HomePage> {
                 gradient: LinearGradient(
                   colors: [
                     context.palette.background,
-                    Colors.white.withOpacity(0.9),
+                    context.palette.surface.withOpacity(0.9),
                   ],
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
@@ -284,7 +285,7 @@ class _HomePageState extends State<HomePage> {
                 gradient: LinearGradient(
                   colors: [
                     context.palette.background,
-                    Colors.white.withOpacity(0.9),
+                    context.palette.surface.withOpacity(0.9),
                   ],
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
@@ -369,7 +370,7 @@ class _HomePageState extends State<HomePage> {
                 gradient: LinearGradient(
                   colors: [
                     context.palette.background,
-                    Colors.white.withOpacity(0.9),
+                    context.palette.surface.withOpacity(0.9),
                   ],
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
@@ -600,10 +601,9 @@ class _HomePageState extends State<HomePage> {
                                 padding: const EdgeInsets.all(40),
                                 child: Column(
                                   children: [
-                                    Icon(
-                                      Icons.search_off_rounded,
-                                      size: 80,
-                                      color: Colors.grey[400],
+                                    const AppAnimationView(
+                                      AppAnimation.noResults,
+                                      size: 140,
                                     ),
                                     const SizedBox(height: 16),
                                     Text(
@@ -659,7 +659,7 @@ class _HomePageState extends State<HomePage> {
               gradient: LinearGradient(
                 colors: [
                   context.palette.background,
-                  Colors.white.withOpacity(0.9),
+                  context.palette.surface.withOpacity(0.9),
                 ],
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,

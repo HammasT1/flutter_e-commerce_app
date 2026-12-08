@@ -4,6 +4,7 @@ import 'package:flutter_ecommerce_app/main.dart';
 import 'checkout_page.dart';
 import '../widgets/product_navigation.dart';
 import 'package:flutter_ecommerce_app/core/theme/app_palette.dart';
+import 'package:flutter_ecommerce_app/core/widgets/app_animation.dart';
 
 class CartPage extends StatelessWidget {
   const CartPage({super.key});
@@ -109,7 +110,7 @@ class CartPage extends StatelessWidget {
                 gradient: LinearGradient(
                   colors: [
                     context.palette.background,
-                    Colors.white.withOpacity(0.9),
+                    context.palette.surface.withOpacity(0.9),
                   ],
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
@@ -119,18 +120,7 @@ class CartPage extends StatelessWidget {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Container(
-                      padding: const EdgeInsets.all(32),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFF6C63FF).withOpacity(0.1),
-                        shape: BoxShape.circle,
-                      ),
-                      child: const Icon(
-                        Icons.shopping_cart_outlined,
-                        size: 100,
-                        color: Color(0xFF6C63FF),
-                      ),
-                    ),
+                    const AppAnimationView(AppAnimation.emptyCart),
                     const SizedBox(height: 32),
                     Text(
                       'Your Cart is Empty',
@@ -165,7 +155,7 @@ class CartPage extends StatelessWidget {
               gradient: LinearGradient(
                 colors: [
                   context.palette.background,
-                  Colors.white.withOpacity(0.9),
+                  context.palette.surface.withOpacity(0.9),
                 ],
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,

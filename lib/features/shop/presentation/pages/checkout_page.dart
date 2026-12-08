@@ -4,6 +4,7 @@ import 'package:flutter_ecommerce_app/features/shop/presentation/bloc/order_bloc
 import 'package:flutter_ecommerce_app/main.dart';
 import 'order_success_page.dart';
 import 'package:flutter_ecommerce_app/core/theme/app_palette.dart';
+import 'package:flutter_ecommerce_app/core/widgets/app_animation.dart';
 
 class CheckoutPage extends StatefulWidget {
   const CheckoutPage({super.key});
@@ -63,11 +64,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(
-                    Icons.shopping_cart_outlined,
-                    size: 100,
-                    color: Colors.grey[400],
-                  ),
+                  const AppAnimationView(AppAnimation.emptyCart, size: 160),
                   const SizedBox(height: 16),
                   Text(
                     'Your cart is empty',
