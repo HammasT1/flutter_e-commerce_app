@@ -13,7 +13,7 @@ const watch = Product(
   id: 2,
   title: 'Smart Watch',
   price: 199.99,
-  image: 'assets/images/products/product_2.png',
+  image: 'assets/images/products/product_2.jpg',
   description: 'Track your heart rate, sleep, steps and workouts.',
 );
 

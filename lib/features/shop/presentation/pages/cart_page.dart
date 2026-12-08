@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_ecommerce_app/main.dart';
 import 'checkout_page.dart';
+import '../widgets/product_image.dart';
 import '../widgets/product_navigation.dart';
 import 'package:flutter_ecommerce_app/core/theme/app_palette.dart';
 import 'package:flutter_ecommerce_app/core/widgets/app_animation.dart';
@@ -203,33 +204,14 @@ class _CartItemCard extends StatelessWidget {
             child: Row(
               children: [
                 // Product Image
-                Container(
+                SizedBox(
                   width: 90,
                   height: 90,
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      colors: [
-                        context.palette.background,
-                        context.palette.surfaceAlt,
-                      ],
-                    ),
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(16),
-                    child: Hero(
-                      tag: productHeroTag('cart', cartItem.product),
-                      child: Image.asset(
-                        cartItem.product.image,
-                        fit: BoxFit.contain,
-                        errorBuilder: (context, error, stackTrace) => Center(
-                          child: Icon(
-                            Icons.shopping_bag_outlined,
-                            size: 40,
-                            color: Colors.grey[400],
-                          ),
-                        ),
-                      ),
+                  child: Hero(
+                    tag: productHeroTag('cart', cartItem.product),
+                    child: ProductImage(
+                      cartItem.product.image,
+                      borderRadius: BorderRadius.circular(16),
                     ),
                   ),
                 ),

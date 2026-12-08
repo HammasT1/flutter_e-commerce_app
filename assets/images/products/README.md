@@ -1,13 +1,11 @@
 # Product Images
 
-Add your product images here with the following names:
-- product_1.jpg
-- product_2.jpg
-- product_3.jpg
-- product_4.jpg
-- product_5.jpg
-- product_6.jpg
+Product photos, named `product_1.jpg` to `product_6.jpg` (paths are set in
+`lib/features/shop/data/repositories/shop_repository_impl.dart`).
 
-Or use any image format (jpg, png, etc.) and update the file names in the repository accordingly.
+The app shows them edge to edge (cover fit) with rounded corners, so for a
+new photo:
 
-For now, the app will use placeholder icons until you add your actual images.
+- Crop it to a square with the product near the centre.
+- Resize it to about 1080 x 1080 px.
+- Save it as a JPEG (quality around 85) so it stays under ~150 KB.

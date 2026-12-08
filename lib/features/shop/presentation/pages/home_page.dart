@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_ecommerce_app/main.dart';
 import 'package:flutter_ecommerce_app/features/shop/domain/entities/product.dart';
+import '../widgets/product_image.dart';
 import '../widgets/product_navigation.dart';
 import 'package:flutter_ecommerce_app/core/theme/app_palette.dart';
 import 'package:flutter_ecommerce_app/core/theme/theme_cubit.dart';
@@ -670,49 +671,15 @@ class _ProductCardState extends State<_ProductCard>
                       flex: 3,
                       child: Stack(
                         children: [
-                          Container(
+                          SizedBox.expand(
                             key: _imageKey,
-                            width: double.infinity,
-                            decoration: BoxDecoration(
-                              gradient: LinearGradient(
-                                colors: [
-                                  context.palette.background,
-                                  context.palette.surfaceAlt,
-                                ],
-                                begin: Alignment.topLeft,
-                                end: Alignment.bottomRight,
-                              ),
-                              borderRadius: const BorderRadius.only(
-                                topLeft: Radius.circular(24),
-                                topRight: Radius.circular(24),
-                              ),
-                            ),
-                            child: ClipRRect(
-                              borderRadius: const BorderRadius.only(
-                                topLeft: Radius.circular(24),
-                                topRight: Radius.circular(24),
-                              ),
-                              child: Hero(
-                                tag: productHeroTag('home', widget.product),
-                                child: Image.asset(
-                                  widget.product.image,
-                                  fit: BoxFit.contain,
-                                  errorBuilder: (context, error, stackTrace) =>
-                                      Center(
-                                        child: Container(
-                                          padding: const EdgeInsets.all(20),
-                                          decoration: BoxDecoration(
-                                            color: AppColors.primary
-                                                .withOpacity(0.1),
-                                            shape: BoxShape.circle,
-                                          ),
-                                          child: const Icon(
-                                            Icons.shopping_bag_outlined,
-                                            size: 40,
-                                            color: AppColors.primary,
-                                          ),
-                                        ),
-                                      ),
+                            child: Hero(
+                              tag: productHeroTag('home', widget.product),
+                              child: ProductImage(
+                                widget.product.image,
+                                borderRadius: const BorderRadius.only(
+                                  topLeft: Radius.circular(24),
+                                  topRight: Radius.circular(24),
                                 ),
                               ),
                             ),

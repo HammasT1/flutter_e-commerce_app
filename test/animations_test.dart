@@ -26,7 +26,7 @@ Future<OrderBloc> blocWithOneOrder() async {
               id: 1,
               title: 'Wireless Headphones',
               price: 79.99,
-              image: 'assets/images/products/product_1.png',
+              image: 'assets/images/products/product_1.jpg',
             ),
             quantity: 1,
           ),

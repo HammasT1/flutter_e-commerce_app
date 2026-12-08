@@ -28,7 +28,7 @@ const sampleProduct = Product(
   title: 'Smart Watch',
   price: 199.99,
   oldPrice: 249.99,
-  image: 'assets/images/products/product_2.png',
+  image: 'assets/images/products/product_2.jpg',
   category: 'Wearables',
   brand: 'Pulse',
   rating: 4.4,

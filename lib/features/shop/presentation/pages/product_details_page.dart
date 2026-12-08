@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_ecommerce_app/features/shop/domain/entities/product.dart';
 import 'package:flutter_ecommerce_app/main.dart';
 import 'package:flutter_ecommerce_app/core/theme/app_palette.dart';
+import '../widgets/product_image.dart';
 import '../widgets/fly_to_cart.dart';
 
 class ProductDetailsPage extends StatefulWidget {
@@ -64,42 +65,46 @@ class _ProductDetailsPageState extends State<ProductDetailsPage>
               background: Stack(
                 fit: StackFit.expand,
                 children: [
-                  // Gradient Background
-                  Container(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        colors: [
-                          AppColors.primary,
-                          AppColors.primary.withOpacity(0.85),
-                          AppColors.primaryEnd,
-                        ],
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
+                  // The photo, edge to edge.
+                  Hero(
+                    tag:
+                        widget.heroTag ??
+                        'details-product-${widget.product.id}',
+                    child: ProductImage(widget.product.image),
+                  ),
+                  // Soft shade at the top so the buttons stand out on
+                  // bright photos.
+                  IgnorePointer(
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          stops: const [0, 0.3],
+                          colors: [
+                            Colors.black.withValues(alpha: 0.28),
+                            Colors.transparent,
+                          ],
+                        ),
                       ),
                     ),
                   ),
-                  // Product Image
-                  Padding(
-                    padding: const EdgeInsets.all(40),
-                    child: Hero(
-                      tag:
-                          widget.heroTag ??
-                          'details-product-${widget.product.id}',
-                      child: Image.asset(
-                        widget.product.image,
-                        fit: BoxFit.contain,
-                        errorBuilder: (context, error, stackTrace) => Center(
-                          child: Container(
-                            padding: const EdgeInsets.all(40),
-                            decoration: BoxDecoration(
-                              color: Colors.white.withOpacity(0.2),
-                              shape: BoxShape.circle,
-                            ),
-                            child: const Icon(
-                              Icons.shopping_bag_outlined,
-                              size: 80,
-                              color: Colors.white,
-                            ),
+                  // Fade the bottom of the photo into the page.
+                  Positioned(
+                    left: 0,
+                    right: 0,
+                    bottom: 0,
+                    height: 120,
+                    child: IgnorePointer(
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: [
+                              context.palette.background.withValues(alpha: 0),
+                              context.palette.background,
+                            ],
                           ),
                         ),
                       ),
