@@ -2,7 +2,7 @@
 
 <img src="docs/readme/banner.svg" alt="Flutter E-Commerce: a premium shopping app built with Flutter" width="100%">
 
-<br>
+<img src="docs/readme/tagline.svg" alt="Fly-to-cart, Hero photos, Lottie animations, Clean Architecture, BLoC, Midnight Aurora theme" width="80%">
 
 [![Flutter](https://img.shields.io/badge/Flutter-3.47-7C3AED?style=for-the-badge&logo=flutter&logoColor=white)](https://flutter.dev)
 [![Dart](https://img.shields.io/badge/Dart-3.9-06B6D4?style=for-the-badge&logo=dart&logoColor=white)](https://dart.dev)
@@ -44,6 +44,8 @@ production-style Flutter work from end to end.
 </tr>
 </table>
 
+<img src="docs/readme/divider.svg" alt="" width="100%">
+
 ## 📱 Screenshots
 
 <div align="center">
@@ -65,6 +67,8 @@ production-style Flutter work from end to end.
 | <img src="docs/screenshots/search_dark.jpg" width="200" alt="Search, dark mode"> | <img src="docs/screenshots/favorites_dark.jpg" width="200" alt="Favorites, dark mode"> | <img src="docs/screenshots/empty_favorites_dark.jpg" width="200" alt="Animated empty favorites"> |
 
 </div>
+
+<img src="docs/readme/divider.svg" alt="" width="100%">
 
 ## 🚀 Features
 
@@ -119,6 +123,8 @@ production-style Flutter work from end to end.
 </tr>
 </table>
 
+<img src="docs/readme/divider.svg" alt="" width="100%">
+
 ## 🎨 Design system
 
 <div align="center">
@@ -137,6 +143,8 @@ through `context.palette`, so light and dark mode always match:
 | `accent` | `#F472B6` | same | Favorites, sale tags, highlights |
 | `background` | `#F6F5FF` | `#0B0B1E` | Aurora backdrop behind every screen |
 | `surface` | `#FFFFFF` | `#15152E` | Cards, sheets, the navigation bar |
+
+<img src="docs/readme/divider.svg" alt="" width="100%">
 
 ## 🏛️ Architecture
 
@@ -186,6 +194,8 @@ test/                     # Widget and unit tests, plus helpers
 
 </details>
 
+<img src="docs/readme/divider.svg" alt="" width="100%">
+
 ## 🧰 Tech stack
 
 | | Package | Purpose |
@@ -196,6 +206,8 @@ test/                     # Widget and unit tests, plus helpers
 | 💾 | [`shared_preferences`](https://pub.dev/packages/shared_preferences) | Theme and recently viewed storage |
 | 🎞️ | [`lottie`](https://pub.dev/packages/lottie) · [`animations`](https://pub.dev/packages/animations) | Lottie animations · shared-axis transitions |
 | 🌐 | [`dio`](https://pub.dev/packages/dio) · [`intl`](https://pub.dev/packages/intl) | Networking · formatting |
+
+<img src="docs/readme/divider.svg" alt="" width="100%">
 
 ## ⚡ Getting started
 
@@ -225,6 +237,8 @@ flutter build apk --release          # build a release APK
 
 </details>
 
+<img src="docs/readme/divider.svg" alt="" width="100%">
+
 ## 📦 Download
 
 Every version tag builds a **debug APK** with GitHub Actions and attaches it
@@ -247,6 +261,8 @@ The [workflow](.github/workflows/debug-apk.yml) then analyzes the code,
 runs the tests, builds `flutter-ecommerce-app-1.1.0-debug.apk` and publishes
 it on the [Releases](https://github.com/HammasT1/flutter_e-commerce_app/releases) page.
 
+<img src="docs/readme/divider.svg" alt="" width="100%">
+
 ## ✅ Testing
 
 ```bash
@@ -262,6 +278,8 @@ The suite covers:
 
 Tests render with the real Roboto font, so text is measured the same way as on a phone.
 
+<img src="docs/readme/divider.svg" alt="" width="100%">
+
 ## 🗺️ Roadmap
 
 - [x] Rich product data, categories, search and sorting
@@ -274,6 +292,8 @@ Tests render with the real Roboto font, so text is measured the same way as on a
 - [ ] Pull-to-refresh and infinite scroll
 - [ ] Stripe payments (test mode)
 - [ ] Push notifications
+
+<img src="docs/readme/divider.svg" alt="" width="100%">
 
 ## 👤 Author
 
