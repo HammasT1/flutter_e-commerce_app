@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 import 'package:flutter_ecommerce_app/core/theme/app_palette.dart';
 import 'package:flutter_ecommerce_app/core/widgets/app_animation.dart';
 import 'package:flutter_ecommerce_app/core/widgets/gradient_text.dart';
+import 'orders_page.dart';
 
 class OrderSuccessPage extends StatelessWidget {
   const OrderSuccessPage({super.key});
@@ -125,7 +126,7 @@ class OrderSuccessPage extends StatelessWidget {
                       _buildDetailRow(
                         context,
                         'Status',
-                        latestOrder.status,
+                        latestOrder.status.label,
                         isStatus: true,
                       ),
                       const SizedBox(height: 12),
@@ -239,12 +240,13 @@ class OrderSuccessPage extends StatelessWidget {
                     Expanded(
                       child: ElevatedButton(
                         onPressed: () {
-                          Navigator.pushNamedAndRemoveUntil(
-                            context,
-                            '/',
-                            (route) => false,
-                          );
-                          // In a real app, you would navigate to order history
+                          Navigator.of(context)
+                            ..popUntil((route) => route.isFirst)
+                            ..push(
+                              MaterialPageRoute(
+                                builder: (_) => const OrdersPage(),
+                              ),
+                            );
                         },
                         style: ElevatedButton.styleFrom(
                           backgroundColor: AppColors.primary,

@@ -82,9 +82,9 @@ Future<void> init() async {
 
   // Bloc
   sl.registerFactory(() => ShopBloc(sl()));
-  sl.registerFactory(() => CartBloc());
+  sl.registerFactory(() => CartBloc(sl()));
   sl.registerFactory(() => FavoritesBloc());
-  sl.registerFactory(() => OrderBloc());
+  sl.registerFactory(() => OrderBloc(sl()));
   sl.registerLazySingleton(() => ThemeCubit(sl()));
   sl.registerLazySingleton(() => RecentlyViewedCubit(sl()));
 }

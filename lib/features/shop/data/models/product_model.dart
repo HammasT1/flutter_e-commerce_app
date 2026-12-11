@@ -16,6 +16,24 @@ class ProductModel extends Product {
     super.images,
   });
 
+  /// Wraps a [Product] so it can be saved with [toJson].
+  factory ProductModel.fromEntity(Product p) => p is ProductModel
+      ? p
+      : ProductModel(
+          id: p.id,
+          title: p.title,
+          price: p.price,
+          image: p.image,
+          description: p.description,
+          category: p.category,
+          brand: p.brand,
+          oldPrice: p.oldPrice,
+          rating: p.rating,
+          reviewCount: p.reviewCount,
+          stock: p.stock,
+          images: p.images,
+        );
+
   factory ProductModel.fromJson(Map<String, dynamic> json) {
     final image = (json['image'] ?? json['thumbnail'] ?? '') as String;
     final images =

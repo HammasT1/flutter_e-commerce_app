@@ -7,6 +7,7 @@ import '../bloc/cart_bloc.dart';
 import '../bloc/favorites_bloc.dart';
 import '../bloc/order_bloc.dart';
 import 'main_shell.dart';
+import 'orders_page.dart';
 
 /// Profile tab: who is shopping, a quick summary, and app settings.
 ///
@@ -88,6 +89,9 @@ class ProfilePage extends StatelessWidget {
                     icon: Icons.receipt_long_rounded,
                     label: 'Orders',
                     value: state.orders.length,
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute(builder: (_) => const OrdersPage()),
+                    ),
                   ),
                 ),
               ),
